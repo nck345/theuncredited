@@ -1,0 +1,109 @@
+﻿TOTAL MISSING: 27
+---
+Act 3.1: Rosalind Creates Gas Mask Filters | Panel 2 | Outcome: Helium micropore testing
+Setting: bcura_lab | Chars: rosalind | Items: coal_sample, helium_cylinder
+Title: At BCURA, Rosalind introduces helium gas to coal, discovering a dense network of micropores.
+---
+Act 3.1: Rosalind Creates Gas Mask Filters | Panel 3 | Outcome: Pore-filtered gas mask
+Setting: bombed_london | Chars: soldiers | Items: gas_mask, pore_structure
+Title: Rosalind uses her pore data to build better filters. Soldiers can now breathe safely!
+---
+Act 3.2: Rosalind Moves to Paris | Panel 3 | Outcome: Arrival in Paris
+Setting: paris_station | Chars: rosalind | Items: baggage
+Title: With a position arranged, Rosalind arrives at the Paris train station with her luggage.
+---
+Act 3.3: Rosalind Classifies Carbon into Graphitizing and Non-graphitizing Carbon | Panel 3 | Outcome: Fourier mathematical proof
+Setting: paris_lab | Chars: rosalind | Items: film, math_models, carbon_chart
+Title: Rosalind calculates atomic positions, proving carbon forms graphitizing and non-graphitizing types.
+---
+Act 4.1: Rosalind Begins DNA Research and Isolation | Panel 1 | Outcome: Director Randall's assignment
+Setting: randall_office | Chars: john_randall, rosalind_chemist | Items: assignment_letter
+Title: Director Randall gives Rosalind an official assignment letter and assigns her leadership over the laboratory's DNA X-ray project.
+---
+Act 4.1: Rosalind Begins DNA Research and Isolation | Panel 2 | Outcome: Wilkins role misunderstanding
+Setting: basement_room | Chars: maurice_wilkins, rosalind_chemist | Items: 
+Title: Maurice Wilkins assumes Rosalind was hired as his technical assistant. "We need to clarify our roles," Rosalind says.
+---
+Act 4.1: Rosalind Begins DNA Research and Isolation | Panel 3 | Outcome: Senior common room lunch
+Setting: common_room | Chars: maurice_wilkins | Items: lunch
+Title: Wilkins and male colleagues enjoy lunch inside King's Senior Common Room, discussing research freely.
+---
+Act 4.1: Rosalind Begins DNA Research and Isolation | Panel 4 | Outcome: Common room exclusion
+Setting: common_room | Chars: rosalind_chemist | Items: lunch
+Title: Rosalind cannot enter King's Common Room because of the male-only rule. She experiences the barrier of unequal access.
+---
+Act 4.1: Rosalind Begins DNA Research and Isolation | Panel 5 | Outcome: Basement lunch focus
+Setting: basement_room | Chars: rosalind_chemist | Items: lunch
+Title: Rosalind eats lunch alone at her basement lab desk, steadfast and determined to pursue the science.
+---
+Act 4.2: Rosalind Separates Two DNA States | Panel 1 | Outcome: Blurry mixed patterns
+Setting: basement_lab | Chars:  | Items: dna_fibers, xray_camera
+Title: The films are blurry, which is impossible to read because the fibers randomly absorb room humidity.
+---
+Act 4.2: Rosalind Separates Two DNA States | Panel 2 | Outcome: Dry Form A isolation
+Setting: basement_lab | Chars: rosalind_chemist | Items: dna_fibers, dry_chamber
+Title: Under dry conditions, Rosalind captures Form A: sharp crystalline diffraction patterns. "Form A, under drier conditions. That belongs in the record."
+---
+Act 4.2: Rosalind Separates Two DNA States | Panel 3 | Outcome: Humid Form B isolation
+Setting: basement_lab | Chars: rosalind_chemist | Items: dna_fibers, humid_chamber
+Title: Under humid conditions, Rosalind captures Form B: a clear helical diffraction pattern. "More moisture, a different pattern. This is Form B."
+---
+Act 4.2: Rosalind Separates Two DNA States | Panel 4 | Outcome: Two-state comparison
+Setting: basement_lab | Chars: rosalind_chemist | Items: form_a, form_b
+Title: Rosalind holds both scans up to the light and finds that DNA shifts between two shapes depending on humidity.
+---
+Act 4.3: Watson and Crick Are Stopped from Building Their Model | Panel 1 | Outcome: Rosalind's lecture on water
+Setting: lecture_hall | Chars: rosalind_chemist, james_watson | Items: 
+Title: Rosalind explains that DNA needs water on the outside to stay stable, but Watson listens and takes no notes.
+---
+Act 4.3: Watson and Crick Are Stopped from Building Their Model | Panel 2 | Outcome: Inside-out three-chain model
+Setting: cambridge_lab | Chars: james_watson, francis_crick | Items: wire_model
+Title: Relying on Watson's vague memory, Watson and Crick accidentally build a metal DNA inside-out.
+---
+Act 4.3: Watson and Crick Are Stopped from Building Their Model | Panel 3 | Outcome: Experimental critique
+Setting: cambridge_lab | Chars: rosalind_chemist | Items: wire_model, water
+Title: Rosalind pours water on their model, proving an inside-out structure cannot hold together.
+---
+Act 4.3: Watson and Crick Are Stopped from Building Their Model | Panel 4 | Outcome: Bragg's model halt order
+Setting: cambridge_lab | Chars: lawrence_bragg, james_watson, francis_crick | Items: wire_model
+Title: Lawrence Bragg bans Watson and Crick from working on DNA models due to the failure.
+---
+Act 4.4: Rosalind Produces Photo 51 and Decodes It | Panel 1 | Outcome: Fiber mounting in chamber
+Setting: basement_lab | Chars: rosalind_chemist, raymond_gosling | Items: humid_chamber
+Title: Rosalind and Gosling mount a delicate DNA fiber inside the humidity chamber.
+---
+Act 4.4: Rosalind Produces Photo 51 and Decodes It | Panel 2 | Outcome: 62-hour X-ray exposure
+Setting: basement_lab | Chars: rosalind_chemist, raymond_gosling | Items: xray_camera, stopwatch
+Title: They run a continuous 62-hour X-ray scan on the fiber with camera and stopwatch.
+---
+Act 4.4: Rosalind Produces Photo 51 and Decodes It | Panel 3 | Outcome: Darkroom plate development
+Setting: darkroom | Chars: raymond_gosling | Items: film, photo_51
+Title: In the darkroom, Gosling develops the film, producing the iconic Photograph 51.
+---
+Act 4.4: Rosalind Produces Photo 51 and Decodes It | Panel 4 | Outcome: Photograph 51 helical analysis
+Setting: basement_lab | Chars: rosalind_chemist | Items: photo_51
+Title: Rosalind studies the clear "X" shape in the photo and discovers that DNA is a twisting double spiral.
+---
+Act 4.4: Rosalind Produces Photo 51 and Decodes It | Panel 5 | Outcome: Notebook measurements
+Setting: basement_lab | Chars: rosalind_chemist | Items: photo_51, notebook
+Title: Rosalind notes two DNA strands winding together, calculating dimensions in her notebook.
+---
+Act 4.5: Rosalind's Double Helix Model Is Completed with Noble Scientific Grace | Panel 1 | Outcome: Photograph 51 shown to Watson
+Setting: kings_college | Chars: maurice_wilkins, james_watson | Items: photo_51
+Title: Wilkins secretly takes Photo 51 from Rosalind's desk and shows it to Watson without her permission.
+---
+Act 4.5: Rosalind's Double Helix Model Is Completed with Noble Scientific Grace | Panel 2 | Outcome: Franklin's report shared
+Setting: cavendish_lab | Chars: max_perutz, francis_crick | Items: research_report
+Title: Max Perutz hands Rosalind's data and measurements lab report to Crick.
+---
+Act 4.5: Rosalind's Double Helix Model Is Completed with Noble Scientific Grace | Panel 3 | Outcome: Antiparallel model assembly
+Setting: cavendish_lab | Chars: francis_crick | Items: research_report, double_helix_model
+Title: Crick uses Rosalind's calculations to realize that the two DNA strands run in opposite directions.
+---
+Act 4.5: Rosalind's Double Helix Model Is Completed with Noble Scientific Grace | Panel 4 | Outcome: Nature April 1953 publication
+Setting: cavendish_lab | Chars: nature_publisher | Items: papers
+Title: Nature publishes Rosalind's original findings side-by-side with Watson and Crickâ€™s double helix model.
+---
+Act 4.5: Rosalind's Double Helix Model Is Completed with Noble Scientific Grace | Panel 5 | Outcome: Birkbeck virus research
+Setting: kings_college | Chars: rosalind_chemist | Items: double_helix_model, baggage
+Title: Rosalind inspects the model and packs her bags for new research at Birkbeck.

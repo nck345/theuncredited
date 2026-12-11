@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 	window.minigameCtrl.init(modalLayer);
 	window.codexCtrl.init(modalLayer);
 	window.cutsceneCtrl.init(modalLayer);
+	window.tutorialCtrl.init(document.getElementById('tutorialHost'));
 	const initialAct=window.storyEngine.getCurrentAct();
 	window.uiCtrl.renderAct(initialAct);
 	window.storyEngine.evaluateAll();
@@ -20,7 +21,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 			window.storyEngine.saveProgress();
 			window.uiCtrl.updateMinigamesHub();
 			window.storyEngine.goToAct(0,0,false);
-			window.cutsceneCtrl.playTutorial();
+			// User requirement:
+			// "đoạn tutorial khúc đầu thì để sau cutscene, tutorial bằng cách cho người chơi thực hành luôn, không phải chỉ bằng chữ"
+			window.cutsceneCtrl.playGraphicCutscene(1,()=>{
+				if(window.tutorialCtrl){
+					window.tutorialCtrl.start();
+				}
+			});
 		};
 	}
 	const muteBtn=document.getElementById('muteToggleBtn');
@@ -58,7 +65,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 		});
 	}
 	const guideBtn=document.getElementById('guideBtn');
-	if(guideBtn) guideBtn.onclick=()=>window.cutsceneCtrl.playTutorial();
+	if(guideBtn) guideBtn.onclick=()=>{
+		if(window.tutorialCtrl) window.tutorialCtrl.openGuideModal();
+	};
 	const codexBtn=document.getElementById('codexBtn');
 	if(codexBtn) codexBtn.onclick=()=>window.codexCtrl.open();
 	const tocBtn=document.getElementById('tocBtn');

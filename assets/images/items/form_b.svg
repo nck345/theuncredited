@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="filmGlowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#161c24"/>
+      <stop offset="70%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </radialGradient>
+    <radialGradient id="spotGlowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#e9f5d6"/>
+      <stop offset="75%" stop-color="#9ad1ff"/>
+      <stop offset="100%" stop-color="#9ad1ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="meridionalGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#fed679"/>
+      <stop offset="85%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Film Plate Background -->
+  <rect x="16" y="16" width="480" height="480" rx="16" fill="url(#filmGlowB)" stroke="#4a5568" stroke-width="6"/>
+
+  <!-- Subtle Circular Diffraction Halos -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#1c2c3d" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+  <circle cx="256" cy="256" r="145" fill="none" stroke="#1c2c3d" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+  <circle cx="256" cy="256" r="85" fill="none" stroke="#1c2c3d" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+
+  <!-- Collimator Lead Beam-Stop & Support Wire -->
+  <circle cx="256" cy="256" r="26" fill="#000000" stroke="#2d3748" stroke-width="3"/>
+  <rect x="253" y="256" width="6" height="235" fill="#1a202c"/>
+
+  <!-- Faint Diagonal X-Axis Guidelines Showing Double Helix Angle (theta ≈ 32 degrees) -->
+  <line x1="100" y1="100" x2="412" y2="412" stroke="#24384d" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+  <line x1="412" y1="100" x2="100" y2="412" stroke="#24384d" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+  <!-- ICONIC "X" DIFFRACTION PATTERN (PHOTOGRAPH 51) -->
+  <!-- Layer Line 1 (y = 230 & y = 282) -->
+  <ellipse cx="232" cy="232" rx="14" ry="7" fill="url(#spotGlowB)" transform="rotate(-32 232 232)"/>
+  <ellipse cx="280" cy="232" rx="14" ry="7" fill="url(#spotGlowB)" transform="rotate(32 280 232)"/>
+  <ellipse cx="232" cy="280" rx="14" ry="7" fill="url(#spotGlowB)" transform="rotate(32 232 280)"/>
+  <ellipse cx="280" cy="280" rx="14" ry="7" fill="url(#spotGlowB)" transform="rotate(-32 280 280)"/>
+
+  <!-- Layer Line 2 (y = 205 & y = 307) -->
+  <ellipse cx="210" cy="205" rx="16" ry="8" fill="url(#spotGlowB)" transform="rotate(-32 210 205)"/>
+  <ellipse cx="302" cy="205" rx="16" ry="8" fill="url(#spotGlowB)" transform="rotate(32 302 205)"/>
+  <ellipse cx="210" cy="307" rx="16" ry="8" fill="url(#spotGlowB)" transform="rotate(32 210 307)"/>
+  <ellipse cx="302" cy="307" rx="16" ry="8" fill="url(#spotGlowB)" transform="rotate(-32 302 307)"/>
+
+  <!-- Layer Line 3 (y = 178 & y = 334) -->
+  <ellipse cx="186" cy="178" rx="18" ry="9" fill="url(#spotGlowB)" transform="rotate(-32 186 178)"/>
+  <ellipse cx="326" cy="178" rx="18" ry="9" fill="url(#spotGlowB)" transform="rotate(32 326 178)"/>
+  <ellipse cx="186" cy="334" rx="18" ry="9" fill="url(#spotGlowB)" transform="rotate(32 186 334)"/>
+  <ellipse cx="326" cy="334" rx="18" ry="9" fill="url(#spotGlowB)" transform="rotate(-32 326 334)"/>
+
+  <!-- Layer Line 4 is MISSING due to Minor Groove Interference (Key Discovery of Franklin) -->
+
+  <!-- Layer Line 5 (y = 125 & y = 387) -->
+  <ellipse cx="140" cy="125" rx="15" ry="8" fill="url(#spotGlowB)" transform="rotate(-32 140 125)"/>
+  <ellipse cx="372" cy="125" rx="15" ry="8" fill="url(#spotGlowB)" transform="rotate(32 372 125)"/>
+  <ellipse cx="140" cy="387" rx="15" ry="8" fill="url(#spotGlowB)" transform="rotate(32 140 387)"/>
+  <ellipse cx="372" cy="387" rx="15" ry="8" fill="url(#spotGlowB)" transform="rotate(-32 372 387)"/>
+
+  <!-- 10th Layer Line: Intense Diamond Meridional Reflections (3.4 Å Base Stacking) -->
+  <!-- Top Meridian (y = 75) -->
+  <path d="M 256 62 L 272 74 L 256 86 L 240 74 Z" fill="url(#meridionalGlow)"/>
+  <path d="M 234 74 L 244 82 L 234 90 L 224 82 Z" fill="url(#meridionalGlow)" opacity="0.7"/>
+  <path d="M 278 74 L 288 82 L 278 90 L 268 82 Z" fill="url(#meridionalGlow)" opacity="0.7"/>
+
+  <!-- Bottom Meridian (y = 437) -->
+  <path d="M 256 425 L 272 437 L 256 449 L 240 437 Z" fill="url(#meridionalGlow)"/>
+  <path d="M 234 437 L 244 445 L 234 453 L 224 445 Z" fill="url(#meridionalGlow)" opacity="0.7"/>
+  <path d="M 278 437 L 288 445 L 278 453 L 268 445 Z" fill="url(#meridionalGlow)" opacity="0.7"/>
+
+  <!-- Distinct Label Header -->
+  <rect x="70" y="30" width="372" height="40" rx="8" fill="#1a365d" stroke="#63b3ed" stroke-width="2"/>
+  <text x="256" y="56" font-family="'KoPub Batang', serif" font-size="18" fill="#e2e8f0" text-anchor="middle" font-weight="bold">FORM B FILM (HELIX · PHOTO 51)</text>
+</svg>

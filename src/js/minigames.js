@@ -25,13 +25,13 @@ class MinigameController{
 					<h3>BCURA Lab: Helium Gas Micropore Flow</h3>
 					<button class="close-btn" id="mgClose" style="${this.isManual?'':'display:none;'}">&times;</button>
 				</div>
-				<p class="modal-desc">Adjust the pressure valve between 45% - 65% to guide helium gas particles through the microscopic coal tunnels without clogging.</p>
+				<p class="modal-desc">Adjust the pressure valve to guide helium gas particles through the microscopic coal tunnels without clogging.</p>
 				<div class="canvas-wrap">
 					<canvas id="gasCanvas" width="560" height="260"></canvas>
 				</div>
 				<div class="mg-controls">
-					<label>Valve Pressure: <span id="pressureVal">50</span>%</label>
-					<input type="range" id="valveSlider" min="10" max="100" value="50">
+					<label>Valve Pressure: <span id="pressureVal">0</span>%</label>
+					<input type="range" id="valveSlider" min="0" max="100" value="0">
 					<button class="primary-btn" id="startGasTest">Release Helium Gas</button>
 				</div>
 				<div class="mg-status" id="mgStatus">Status: Awaiting gas release.</div>
@@ -47,7 +47,7 @@ class MinigameController{
 		const ctx=canvas.getContext('2d');
 		let running=false;
 		let particles=[];
-		let pressure=50;
+		let pressure=0;
 		const slider=document.getElementById('valveSlider');
 		const pVal=document.getElementById('pressureVal');
 		const btn=document.getElementById('startGasTest');
@@ -170,7 +170,7 @@ class MinigameController{
 						<span class="angle-text" id="angleText">Angle: 0°</span>
 					</div>
 				</div>
-				<div class="mg-status" id="mgFocusStatus">Status: Blurry concentric halos. Rotate dial towards 180°.</div>
+				<div class="mg-status" id="mgFocusStatus">Status: Blurry concentric halos. Rotate dial to calibrate beam alignment.</div>
 			</div>
 		`;
 		const closeBtn=document.getElementById('mgClose');
@@ -186,6 +186,7 @@ class MinigameController{
 		let angle=0;
 		let dragging=false;
 		let locked=false;
+		let hasInteracted=false;
 		const updateAngle=deg=>{
 			angle=(deg%360+360)%360;
 			knob.style.transform=`rotate(${angle}deg)`;
@@ -203,17 +204,29 @@ class MinigameController{
 				status.innerHTML='<span style="color:#10b981;font-weight:bold;">Focus Locked (180°)! High-order diffraction spots clearly resolved!</span><br><button class="primary-btn" id="mgContinueBtn" style="margin-top:10px;">Continue Story →</button>';
 				window.storyEngine.unlockedMinigames.add('xray_dial');
 				window.storyEngine.saveProgress();
+				const curAct=window.storyEngine.getCurrentAct();
+				if(curAct&&curAct.id==='act3_3'&&window.storyEngine.framesState[1]){
+					window.storyEngine.framesState[1].xraySolved=true;
+					window.storyEngine.evaluateAll();
+				}
 				if(window.uiCtrl) window.uiCtrl.updateMinigamesHub();
 				const contBtn=document.getElementById('mgContinueBtn');
 				if(contBtn) contBtn.onclick=()=>this.close();
 				setTimeout(()=>{if(this.activeGame==='xray_focus') this.close();},2200);
-			}else if(dist>8&&locked){
-				locked=false;
-				status.textContent='Blurry concentric halos. Rotate dial towards 180°.';
+			}else if(dist>8){
+				if(locked){
+					locked=false;
+				}
+				if(hasInteracted){
+					status.innerHTML='<span style="color:#e9c46a;">Beam unfocused. Hint: Align the rotary collimator toward 180° to resolve coordinates.</span>';
+				}else{
+					status.textContent='Blurry concentric halos. Rotate dial to calibrate beam alignment.';
+				}
 			}
 		};
 		const onMove=e=>{
 			if(!dragging) return;
+			hasInteracted=true;
 			const rect=knob.getBoundingClientRect();
 			const cx=rect.left+rect.width/2;
 			const cy=rect.top+rect.height/2;
@@ -242,7 +255,7 @@ class MinigameController{
 					<h3>Darkroom: Photo 51 Development</h3>
 					<button class="close-btn" id="mgClose" style="${this.isManual?'':'display:none;'}">&times;</button>
 				</div>
-				<p class="modal-desc">Agitate the chemical developer tray for 6-8 seconds to properly emerge the crystalline helical pattern.</p>
+				<p class="modal-desc">Agitate the chemical developer tray to properly emerge the crystalline helical diffraction pattern.</p>
 				<div class="darkroom-wrap">
 					<div class="tray-box" id="trayBox">
 						<div class="liquid-layer" id="liquidLayer"></div>
@@ -300,12 +313,20 @@ class MinigameController{
 				if(window.audioMgr) window.audioMgr.playSFX('goal_success');
 				window.storyEngine.unlockedMinigames.add('darkroom');
 				window.storyEngine.saveProgress();
+				const curAct=window.storyEngine.getCurrentAct();
+				if(curAct&&(curAct.id==='act4_3'||curAct.id==='act4_4')&&window.storyEngine.framesState[2]){
+					window.storyEngine.framesState[2].darkroomSolved=true;
+					window.storyEngine.evaluateAll();
+				}
+				if(window.uiCtrl&&window.uiCtrl.showDiscoveryPopup){
+					window.uiCtrl.showDiscoveryPopup('photo_51', 'CRITICAL DISCOVERY: PHOTOGRAPH 51!', 'After a grueling 62-hour continuous exposure and careful chemical development, Raymond Gosling pulls the film plate from the developer. The unmistakable sharp "X" diffraction pattern emerges—revealing the double helical secret of life!');
+				}
 				if(window.uiCtrl) window.uiCtrl.updateMinigamesHub();
 				const contBtn=document.getElementById('mgContinueBtn');
 				if(contBtn) contBtn.onclick=()=>this.close();
 				setTimeout(()=>{if(this.activeGame==='darkroom') this.close();},2200);
 			}else{
-				status.innerHTML='<span style="color:#ef4444;font-weight:bold;">Plate spoiled by improper timing. Click Agitate to restart chemical bath for 6-8 seconds.</span>';
+				status.innerHTML='<span style="color:#ef4444;font-weight:bold;">Plate spoiled by improper timing. Hint: Agitate the chemical bath for 6-8 seconds for optimal development. Click Agitate to retry.</span>';
 				if(window.audioMgr) window.audioMgr.playSFX('fail_thud');
 				bathSeconds=0;
 				img.style.opacity=0;

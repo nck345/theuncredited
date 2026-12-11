@@ -1,65 +1,67 @@
 const STORY_CARDS={
 	bombed_london:{id:'bombed_london',type:'setting',name:'Bombed London',image:'assets/images/backgrounds/Bombed London.png',desc:'London during the Blitz. The air is fraught with smoke and danger.'},
 	bcura_lab:{id:'bcura_lab',type:'setting',name:'BCURA Lab',image:'assets/images/backgrounds/BCURA Lab.png',desc:'British Coal Utilisation Research Association laboratory.'},
-	paris_station:{id:'paris_station',type:'setting',name:'Paris Station',image:'assets/images/backgrounds/Paris train station.png',desc:'Gare de Paris. Arrival hub of steam trains and fresh beginnings.'},
-	paris_lab:{id:'paris_lab',type:'setting',name:'Paris Lab',image:'assets/images/backgrounds/Paris Lab (Laboratoire Central).png',desc:'Laboratoire Central des Services Chimiques de l’État in Paris.'},
-	snow_mountains:{id:'snow_mountains',type:'setting',name:'Snow Mountains',image:'assets/images/backgrounds/Snow mountains.png',desc:'The French Alps where Rosalind revitalizes her spirits hiking.'},
-	randall_office:{id:'randall_office',type:'setting',name:"Randall's Office",image:'assets/images/backgrounds/Randall_s Office.png',desc:'Director John Randall’s office at King’s College London.'},
-	common_room:{id:'common_room',type:'setting',name:'Common Room',image:'assets/images/backgrounds/Common room (Male-only).png',desc:'King’s College Senior Common Room, restricted to male staff.'},
-	basement_room:{id:'basement_room',type:'setting',name:'Basement Room',image:'assets/images/backgrounds/Basement room.png',desc:'The dim underground research room where Rosalind worked.'},
+	london_lab:{id:'london_lab',type:'setting',name:'London Lab',image:'assets/images/backgrounds/London Lab.png',desc:'Wartime and early physical chemistry laboratory in London.'},
+	paris_station:{id:'paris_station',type:'setting',name:'Paris Station',image:'assets/images/backgrounds/Paris train station (without people).png',desc:'Gare de Paris. Arrival hub of steam trains and fresh beginnings.'},
+	paris_lab:{id:'paris_lab',type:'setting',name:'Paris Lab',image:'assets/images/backgrounds/Paris Lab (Laboratoire Central).png',desc:'Laboratoire Central des Services Chimiques de l’État in Paris with broad experimentation bench.'},
+	randall_office:{id:'randall_office',type:'setting',name:"Randall's Office",image:'assets/images/backgrounds/Randalls_office.svg',desc:'Director John Randall’s office at King’s College London.'},
+	common_room:{id:'common_room',type:'setting',name:'Common Room',image:'assets/images/backgrounds/Common_room_male_only.svg',desc:'King’s College Senior Common Room, restricted to male staff.'},
+	basement_room:{id:'basement_room',type:'setting',name:'Basement Room',image:'assets/images/backgrounds/Basement_room.svg',desc:'The dim underground research room where Rosalind worked.'},
 	basement_lab:{id:'basement_lab',type:'setting',name:'Basement Lab',image:'assets/images/backgrounds/Basement lab.png',desc:'The subterranean X-ray biophysics laboratory at King’s College.'},
-	lecture_hall:{id:'lecture_hall',type:'setting',name:'Lecture Hall',image:'assets/images/backgrounds/Lecture Hall.png',desc:'Academic hall where Rosalind delivered her seminar on DNA hydration.'},
-	cambridge_lab:{id:'cambridge_lab',type:'setting',name:'Cambridge Lab',image:'assets/images/backgrounds/Cambridge Lab.png',desc:'Cavendish lab workspace occupied by Watson and Crick in Cambridge.'},
-	darkroom:{id:'darkroom',type:'setting',name:'Darkroom',image:'assets/images/backgrounds/Darkroom Basement Lab.png',desc:'Chemical darkroom used to develop high-resolution X-ray films.'},
-	kings_college:{id:'kings_college',type:'setting',name:"King's College",image:'assets/images/backgrounds/King_s College.png',desc:'Main quadrangle and corridors of King’s College London.'},
-	cavendish_lab:{id:'cavendish_lab',type:'setting',name:'Cavendish Lab',image:'assets/images/backgrounds/Cavendish Lab.png',desc:'The historic physics laboratory at Cambridge University.'},
+	darkroom:{id:'darkroom',type:'setting',name:'Darkroom',image:'assets/images/backgrounds/Darkroom_basement_lab.svg',desc:'Chemical darkroom used to develop high-resolution X-ray films.'},
+	kings_college:{id:'kings_college',type:'setting',name:"King's College",image:'assets/images/backgrounds/Kings_college.svg',desc:'Main quadrangle and laboratory corridors of King’s College London.'},
+	cavendish_lab:{id:'cavendish_lab',type:'setting',name:'Cavendish Lab',image:'assets/images/backgrounds/Cambridge_lab.svg',desc:'The historic Cavendish Laboratory at Cambridge University.'},
+	nature_publisher:{id:'nature_publisher',type:'setting',name:'Nature Publisher',image:'assets/images/backgrounds/Cambridge_lab.svg',desc:'Editorial headquarters of Nature scientific journal in London.'},
 	rosalind:{id:'rosalind',type:'character',name:'Rosalind Franklin',image:'assets/images/characters/rosalindfranklin.png',desc:'Brilliant physical chemist and crystallographer.'},
 	rosalind_chemist:{id:'rosalind_chemist',type:'character',name:'Rosalind Franklin',image:'assets/images/characters/rosalindfranklin_chemist.png',desc:'Rosalind in her laboratory coat at King’s College.'},
 	soldiers:{id:'soldiers',type:'character',name:'Soldiers',image:'assets/images/characters/soldiers.png',desc:'Wartime personnel needing reliable protection against poison gas.'},
 	adrienne_weill:{id:'adrienne_weill',type:'character',name:'Adrienne Weill',image:'assets/images/characters/Adrienne Weill.png',desc:'French physicist, student of Marie Curie, and mentor to Rosalind.'},
 	jacques_mering:{id:'jacques_mering',type:'character',name:'Jacques Mering',image:'assets/images/characters/Jacques Mering.png',desc:'X-ray diffraction expert who trained Rosalind in Paris.'},
-	male_scientists:{id:'male_scientists',type:'character',name:'Colleagues',image:'assets/images/characters/malescientist.png',desc:'Fellow scientists and researchers in the Paris and King’s labs.'},
-	john_randall:{id:'john_randall',type:'character',name:'John Randall',image:'assets/images/characters/John Randall.png',desc:'Director of the biophysics unit at King’s College London.'},
-	maurice_wilkins:{id:'maurice_wilkins',type:'character',name:'Maurice Wilkins',image:'assets/images/characters/Maurice Wikins.png',desc:'Deputy director at King’s studying nucleic acids.'},
-	raymond_gosling:{id:'raymond_gosling',type:'character',name:'Raymond Gosling',image:'assets/images/characters/Raymond Gosling.png',desc:'PhD research student who collaborated closely with Franklin.'},
-	james_watson:{id:'james_watson',type:'character',name:'James Watson',image:'assets/images/characters/James Watson.png',desc:'American biologist working at Cavendish Laboratory.'},
-	francis_crick:{id:'francis_crick',type:'character',name:'Francis Crick',image:'assets/images/characters/Francis Crick.png',desc:'British physicist turned molecular biologist at Cambridge.'},
-	lawrence_bragg:{id:'lawrence_bragg',type:'character',name:'Lawrence Bragg',image:'assets/images/characters/Lawrence Bragg.png',desc:'Nobel laureate director of Cavendish Laboratory.'},
-	max_perutz:{id:'max_perutz',type:'character',name:'Max Perutz',image:'assets/images/characters/Max Perutz.png',desc:'MRC unit member who shared Franklin’s report.'},
-	nature_publisher:{id:'nature_publisher',type:'character',name:'Nature Journal',image:'assets/images/characters/chemistryteacher.png',desc:'Publisher of the historic April 25, 1953 DNA papers.'},
-	helium_cylinder:{id:'helium_cylinder',type:'item',name:'Helium Tank',image:'assets/images/items/helium gas.png',desc:'Gas cylinder used to measure micropore volume in coal.'},
-	coal_sample:{id:'coal_sample',type:'item',name:'Coal Sample',image:'assets/images/items/coal sample.png',desc:'Various carbon specimens tested for density and porosity.'},
-	pore_structure:{id:'pore_structure',type:'item',name:'Pore Structure',image:'assets/images/items/carbon pore structure.png',desc:'Microscopic molecular sieves discovered inside coal.'},
-	gas_mask:{id:'gas_mask',type:'item',name:'Gas Mask',image:'assets/images/items/gas mask.png',desc:'Military respirator needing high-performance carbon filters.'},
-	sealed_letter:{id:'sealed_letter',type:'item',name:'Sealed Letter',image:'assets/images/items/sealed letter.png',desc:'Recommendation letter securing Rosalind’s Paris position.'},
-	baggage:{id:'baggage',type:'item',name:'Suitcase',image:'assets/images/items/lunch tin.png',desc:'Luggage packed for travels between London, Paris, and Birkbeck.'},
-	xray_beam:{id:'xray_beam',type:'item',name:'X-Ray Beam',image:'assets/images/items/x-ray souorce.png',desc:'Finely collimated beam of X-rays for diffraction study.'},
-	amorphous_carbon:{id:'amorphous_carbon',type:'item',name:'Disordered Carbon',image:'assets/images/items/amorphous carbon.png',desc:'Non-crystalline carbon whose structure baffled chemists.'},
-	film:{id:'film',type:'item',name:'X-Ray Film',image:'assets/images/items/x-ray diffraction film.png',desc:'Photographic emulsion recording scattered X-ray patterns.'},
-	math_models:{id:'math_models',type:'item',name:'Math Models',image:'assets/images/items/mathematical models.png',desc:'Fourier transform calculations mapping electron density.'},
-	carbon_chart:{id:'carbon_chart',type:'item',name:'Carbon Chart',image:'assets/images/items/carbon type chart.png',desc:'Chart proving graphitizing vs non-graphitizing carbon.'},
-	lunch:{id:'lunch',type:'item',name:'Lunch',image:'assets/images/items/Lunch.png',desc:'Meal tin or lunch plate representing daily laboratory life.'},
-	desk:{id:'desk',type:'item',name:'Work Desk',image:'assets/images/items/lab workstation desk.png',desc:'Rosalind’s wooden laboratory and writing workstation.'},
-	assignment_letter:{id:'assignment_letter',type:'item',name:'Assignment Paper',image:'assets/images/items/Assignment Letter.png',desc:'Director Randall’s letter giving Franklin charge of DNA work.'},
-	dna_fibers:{id:'dna_fibers',type:'item',name:'DNA Fibers',image:'assets/images/items/DNA Fibers.png',desc:'Fine sodium thymonucleate DNA specimen fibers.'},
-	xray_camera:{id:'xray_camera',type:'item',name:'X-Ray Camera',image:'assets/images/items/x-ray camera.png',desc:'Micro-focus X-ray camera equipped with collimator.'},
-	dry_chamber:{id:'dry_chamber',type:'item',name:'Dry Chamber',image:'assets/images/items/Humidity Chamber.png',desc:'Chamber with low humidity producing crystalline Form A DNA.'},
-	humid_chamber:{id:'humid_chamber',type:'item',name:'Humid Chamber',image:'assets/images/items/Humidity Chamber.png',desc:'Chamber maintaining saturated salt vapor for Form B DNA.'},
-	form_a:{id:'form_a',type:'item',name:'Form A Film',image:'assets/images/items/Form A.png',desc:'Diffraction pattern of crystalline, unhydrated DNA.'},
-	form_b:{id:'form_b',type:'item',name:'Form B Film',image:'assets/images/items/Form B.png',desc:'Diffraction pattern showing hydrated paracrystalline helix.'},
-	wire_model:{id:'wire_model',type:'item',name:'Wire DNA Model',image:'assets/images/items/3-chain helix.png',desc:'Watson & Crick’s early 3-chain model with inside phosphates.'},
-	water:{id:'water',type:'item',name:'Water',image:'assets/images/items/Water.png',desc:'Essential water molecules stabilizing the helical exterior.'},
-	stopwatch:{id:'stopwatch',type:'item',name:'Stopwatch',image:'assets/images/items/Stopwatch.png',desc:'Precision timer timing the 62-hour continuous exposure.'},
-	photo_51:{id:'photo_51',type:'item',name:'Photograph 51',image:'assets/images/items/Form B.png',desc:'The celebrated X-ray diffraction photo proving double helix.'},
-	notebook:{id:'notebook',type:'item',name:'Lab Notebook',image:'assets/images/items/Notebook.png',desc:'Franklin’s experimental notebook with measurements and proofs.'},
-	research_report:{id:'research_report',type:'item',name:'Research Report',image:'assets/images/items/Assignment Letter.png',desc:'MRC report detailing Franklin’s monoclinic C2 symmetry data.'},
-	double_helix_model:{id:'double_helix_model',type:'item',name:'Double Helix',image:'assets/images/items/3-chain helix.png',desc:'The completed antiparallel double helical DNA structure.'},
-	papers:{id:'papers',type:'item',name:'Research Papers',image:'assets/images/items/Paper.png',desc:'Published scientific articles in Nature, April 1953.'}
+	male_scientists:{id:'male_scientists',type:'character',name:'Scientists',image:'assets/images/characters/malescientist.png',desc:'Colleague scientists researching materials and structures.'},
+	colleagues:{id:'colleagues',type:'character',name:'Other Colleagues',image:'assets/images/characters/malescientist.png',desc:'Senior male colleagues and faculty members at King’s College.'},
+	john_randall:{id:'john_randall',type:'character',name:'Randall',image:'assets/images/characters/John Randall.png',desc:'Director John Randall of King’s College biophysics unit.'},
+	maurice_wilkins:{id:'maurice_wilkins',type:'character',name:'Wilkins',image:'assets/images/characters/Maurice Wikins.png',desc:'Deputy director Maurice Wilkins studying nucleic acids.'},
+	raymond_gosling:{id:'raymond_gosling',type:'character',name:'Gosling',image:'assets/images/characters/Raymond Gosling.png',desc:'Raymond Gosling, PhD student collaborating closely with Franklin.'},
+	james_watson:{id:'james_watson',type:'character',name:'Watson',image:'assets/images/characters/James Watson.png',desc:'James Watson, American biologist at Cavendish Laboratory.'},
+	francis_crick:{id:'francis_crick',type:'character',name:'Crick',image:'assets/images/characters/Francis Crick.png',desc:'Francis Crick, British molecular biologist at Cambridge.'},
+	max_perutz:{id:'max_perutz',type:'character',name:'Max Perutz',image:'assets/images/characters/Max Perutz.png',desc:'Max Perutz, MRC biophysics committee member.'},
+	helium_cylinder:{id:'helium_cylinder',type:'item',name:'Helium cylinder',image:'assets/images/items/helium gas.png',desc:'Gas cylinder used to measure micropore volume in coal.'},
+	coal_sample:{id:'coal_sample',type:'item',name:'Coal sample',image:'assets/images/items/coal sample.png',desc:'Various carbon specimens tested for density and porosity.'},
+	pore_structure:{id:'pore_structure',type:'item',name:'Pore structure',image:'assets/images/items/carbon pore structure.png',desc:'Network of microscopic pores discovered inside coal.'},
+	gas_mask:{id:'gas_mask',type:'item',name:'Gas mask',image:'assets/images/items/gas mask.png',desc:'Military respirator needing high-performance carbon filters.'},
+	sealed_letter:{id:'sealed_letter',type:'item',name:'Letter',image:'assets/images/items/sealed letter.png',desc:'Letter for recommendation, correspondence, or reflection.'},
+	baggage:{id:'baggage',type:'item',name:'Suitcase',image:'assets/images/items/lunch tin.png',desc:'Suitcase packed for journeys to France, King\'s College, and Birkbeck.'},
+	xray_beam:{id:'xray_beam',type:'item',name:'X-ray beam',image:'assets/images/items/x-ray souorce.png',desc:'Finely collimated beam of X-rays for diffraction study.'},
+	amorphous_carbon:{id:'amorphous_carbon',type:'item',name:'Amorphous carbon sample',image:'assets/images/items/amorphous carbon.png',desc:'Disordered, non-crystalline carbon whose structure baffled chemists.'},
+	film:{id:'film',type:'item',name:'Film',image:'assets/images/items/x-ray diffraction film.png',desc:'Photographic film recording scattered X-ray diffraction patterns.'},
+	math_models:{id:'math_models',type:'item',name:'Maths',image:'assets/images/items/mathematical models.png',desc:'Mathematical models and Fourier calculations mapping atomic structure.'},
+	carbon_chart:{id:'carbon_chart',type:'item',name:'Carbon classification',image:'assets/images/items/carbon type chart.png',desc:'Proof of graphitizing vs. non-graphitizing carbon classification.'},
+	lunch:{id:'lunch',type:'item',name:'Lunch',image:'assets/images/items/Lunch.png',desc:'Lunch tin or plate representing daily laboratory life.'},
+	desk:{id:'desk',type:'item',name:'Desk',image:'assets/images/items/lab workstation desk.png',desc:'Rosalind’s wooden laboratory and writing workstation desk.'},
+	assignment_letter:{id:'assignment_letter',type:'item',name:'Assignment letter',image:'assets/images/items/Assignment Letter.png',desc:'Director Randall’s letter giving Franklin leadership of DNA work.'},
+	dna_fibers:{id:'dna_fibers',type:'item',name:'DNA samples',image:'assets/images/items/DNA Fibers.png',desc:'Pure, delicate sodium thymonucleate DNA specimen fibers.'},
+	xray_camera:{id:'xray_camera',type:'item',name:'X-ray camera',image:'assets/images/items/x-ray camera.png',desc:'Micro-focus X-ray camera equipped with collimator and film holder.'},
+	dry_chamber:{id:'dry_chamber',type:'item',name:'Dry chamber',image:'assets/images/items/dry_chamber.svg',desc:'Desiccator chamber with low humidity producing crystalline Form A DNA.'},
+	humid_chamber:{id:'humid_chamber',type:'item',name:'Humid chamber',image:'assets/images/items/humid_chamber.svg',desc:'Chamber maintaining controlled humidity (>90% RH) for helical Form B DNA.'},
+	form_a:{id:'form_a',type:'item',name:'Form A film',image:'assets/images/items/form_a.svg',desc:'Diffraction pattern of crystalline, unhydrated DNA (Form A).'},
+	form_b:{id:'form_b',type:'item',name:'Form B film',image:'assets/images/items/form_b.svg',desc:'Diffraction pattern showing hydrated paracrystalline helix (Form B / Photo 51).'},
+	stopwatch:{id:'stopwatch',type:'item',name:'Stopwatch',image:'assets/images/items/Stopwatch.png',desc:'Precision timer for continuous 62-hour X-ray exposures.'},
+	photo_51:{id:'photo_51',type:'item',name:'Photo 51',image:'assets/images/items/form_b.svg',desc:'The celebrated X-ray diffraction photograph proving the double helix.'},
+	notebook:{id:'notebook',type:'item',name:'Notebook',image:'assets/images/items/Notebook.png',desc:'Franklin’s experimental notebook with measurements and proofs.'},
+	research_report:{id:'research_report',type:'item',name:'MRC Report',image:'assets/images/items/Assignment Letter.png',desc:'Confidential MRC biophysics report containing Franklin’s quantitative data and C2 monoclinic symmetry.'},
+	double_helix_model:{id:'double_helix_model',type:'item',name:'Double Helix Model',image:'assets/images/items/3-chain helix.png',desc:'The completed antiparallel double helical DNA structure model.'},
+	papers:{id:'papers',type:'item',name:'Nature Papers',image:'assets/images/items/Paper.png',desc:'Historical April 25, 1953 Nature publication featuring the three DNA papers.'}
 };
 
 const exactMatch=(s,chars,items,reqSetting,reqChars,reqItems)=>{
-	if(!s||!reqSetting) return false;
-	if(Array.isArray(reqSetting)?!reqSetting.includes(s):s!==reqSetting) return false;
+	if(!s) return false;
+	if(reqSetting!==undefined){
+		if(Array.isArray(reqSetting)){
+			if(!reqSetting.includes(s)) return false;
+		}else if(reqSetting!==null){
+			if(s!==reqSetting) return false;
+		}
+	}
 	if(chars.length!==reqChars.length) return false;
 	for(let i=0;i<reqChars.length;++i) if(!chars.includes(reqChars[i])) return false;
 	if(items.length!==reqItems.length) return false;
@@ -71,8 +73,14 @@ const CHAPTERS_DATA=[
 	{
 		id:'ch3',
 		chapterNum:3,
-		title:'Chapter 3: The Coal Masks and the X-ray (1947-1950)',
+		title:'Chapter 3: The Coal Masks and the X-ray (1947–1950)',
 		bgm:'wartime',
+		openingCutscene:{
+			title:'Chapter 3: The Coal Masks and the X-ray (1942–1950)',
+			subtitle:'Wartime London to Paris',
+			narration:'Britain, 1942. Rosalind Franklin joins BCURA to investigate coal. It looks solid, yet gases can enter the tiny spaces within it.\n\n"What is happening inside?" she wonders.\n\nHer search for an answer will take her from wartime Britain to the laboratories of Paris.',
+			sound:'projector_loop'
+		},
 		acts:[
 			{
 				id:'act3_1',
@@ -80,60 +88,74 @@ const CHAPTERS_DATA=[
 				actNumber:'3.1',
 				title:'Rosalind Creates Gas Mask Filters',
 				goal:'Rosalind creates gas mask filters!',
+				summaryHint:"Start with the soldiers and their gas masks. Then help Rosalind study coal with helium before returning to the question of protection.",
 				bgm:'wartime',
 				framesCount:3,
 				availableCards:['bombed_london','bcura_lab','rosalind','soldiers','helium_cylinder','coal_sample','pore_structure','gas_mask'],
-				hint:'London needs protection. At BCURA, use helium to investigate coal, then equip soldiers with active pore filters.',
-				fullIntroText:"Protective filters are an important wartime concern. At BCURA, Rosalind investigates how the hidden structure of coal affects the way gases enter it.",
-				introText:'Protective filters are an important wartime concern. At BCURA, Rosalind investigates how the hidden structure of coal affects the way gases enter it.',
+				hint:"Start with the soldiers and their gas masks. Then help Rosalind study coal with helium before returning to the question of protection.",
+				fullIntroText:"During the war, people needed protection from dangerous gases.\nRosalind began studying coal at a research organization called BCURA. She wanted to understand the tiny spaces hidden inside it.",
+				introText:"During the war, people needed protection from dangerous gases. Rosalind began studying coal at a research organization called BCURA. She wanted to understand the tiny spaces hidden inside it.",
 				frames:[
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'bombed_london',['soldiers'],['gas_mask']),
 						solution:{setting:'bombed_london',characters:['soldiers'],items:['gas_mask']},
-						shortOutcome:'Wartime filter demand',
-						title:'During the war, protective filters are urgently needed. "We need filters we can rely on," a soldier says.',
+						shortOutcome:'Wartime gas masks needed',
+						title:'During the war, soldiers needed gas masks to protect them from dangerous gases.',
 						anim:'assets/images/animations/C3_1_Fail_01_Soldiers_Filterless_Mask_Coughing.gif',
+						animScale:0.78,
+						animStyle:'margin-bottom:-4%;',
 						sound:'bomb_explosion'
 					},
 					{
 						check:(s,chars,items,frame)=>exactMatch(s,chars,items,'bcura_lab',['rosalind'],['coal_sample','helium_cylinder'])&&(frame?.gasLabSolved||false),
 						solution:{setting:'bcura_lab',characters:['rosalind'],items:['coal_sample','helium_cylinder']},
-						shortOutcome:'Helium micropore testing',
-						title:'By measuring helium gas displacement inside coal, Rosalind discovers tiny pores acting as molecular sieves.',
+						shortOutcome:'Helium study of coal',
+						title:'In her laboratory, Rosalind used helium to study coal. Hidden inside it were tiny spaces, too small to see.',
+						dialogue:{speaker:'Rosalind',text:'So, there’s more to coal than meets the eye',avatar:'assets/images/characters/rosalindfranklin.png'},
+						anim:'assets/images/animations/C3_1_Panel_2_Helium_Micropore_Testing_transparent.webm',
+						animScale:1.12,
+						animOffsetX:'6.5%',
 						sound:'bubbling',
 						triggerGasLab:true
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'bombed_london',['soldiers'],['gas_mask','pore_structure']),
 						solution:{setting:'bombed_london',characters:['soldiers'],items:['gas_mask','pore_structure']},
-						shortOutcome:'Pore-filtered gas mask',
-						title:'Rosalind connects her coal pore data to gas mask filters. Soldiers put them on and breathe safely!',
+						shortOutcome:'Safe breathing with filters',
+						title:'Those tiny spaces gave scientists clues about how gases move through materials used in filters. Now, soldiers could breathe safely!',
+						anim:'assets/images/animations/soldier_gas_mask_salute.gif',
+						animScale:0.70,
+						animStyle:'margin-bottom:-2%;',
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
 						check:(s,chars)=>s==='bombed_london'&&chars.includes('rosalind'),
-						text:'Rosalind seeks cover! Precision lab tests cannot be conducted on a bombed street.',
+						text:'Rosalind seeks cover because she cannot do lab tests on the street.',
 						anim:'assets/images/animations/C3_1_Fail_02_Rosalind_Ducking_Air_Raid.gif',
+						animScale:0.90,
 						sound:'fail_thud'
 					},
 					{
 						check:(s,chars,items)=>s==='bcura_lab'&&chars.includes('soldiers')&&items.includes('helium_cylinder'),
-						text:'Soldiers look at the helium tank with question marks. They do not know lab gas methods.',
+						text:'Soldiers look at the gas cylinder with question marks because they lack testing equipment.',
 						anim:'assets/images/animations/C3_1_Fail_03_Soldiers_Confused_Helium_Tank.gif',
+						animScale:0.82,
 						sound:'wood_thud'
 					},
 					{
 						check:(s,chars,items)=>s==='bcura_lab'&&chars.includes('rosalind')&&items.includes('coal_sample')&&!items.includes('helium_cylinder'),
-						text:'Rosalind inspects the plain coal. Without helium gas flow, micropores cannot be measured.',
+						text:'Rosalind inspects the plain coal sample but cannot measure micro-holes without gas flow.',
 						anim:'assets/images/animations/C3_1_Fail_04_Rosalind_Wrong_Coal_Inspection.gif',
+						animScale:0.94,
 						sound:'fail_thud'
 					},
 					{
 						check:(s,chars,items)=>s==='bombed_london'&&chars.includes('soldiers')&&items.includes('coal_sample'),
-						text:'Soldiers hold raw black coal to their faces. They get smeared with soot while toxic fumes still enter!',
+						text:'Soldiers try to hold raw black coal to their faces and get dirty with soot while fumes still leak through.',
 						anim:'assets/images/animations/C3_1_Fail_05_Soldiers_Coal_On_Face_Coughing.gif',
+						animScale:0.78,
 						sound:'fail_thud'
 					}
 				]
@@ -144,60 +166,76 @@ const CHAPTERS_DATA=[
 				actNumber:'3.2',
 				title:'Rosalind Moves to Paris',
 				goal:'Rosalind moves to Paris!',
+				summaryHint:"Rosalind needs a connection before she can travel. Begin with her letter to Adrienne, then follow her journey to Paris.",
 				bgm:'paris',
 				framesCount:4,
-				availableCards:['paris_station','paris_lab','rosalind','adrienne_weill','jacques_mering','sealed_letter','baggage'],
-				hint:'Rosalind needs a connection before she travels. Begin with her letter to Adrienne, then the introduction to Mering.',
-				fullIntroText:"After her coal research, Rosalind begins looking for a new opportunity.\r\nRosalind turns to Adrienne Weill, a scientist who can help her find research connections in France.",
-				introText:'After her coal research, Rosalind begins looking for a new opportunity. She turns to Adrienne Weill, who can help her find research connections in France.',
+				availableCards:['london_lab','paris_station','paris_lab','rosalind','adrienne_weill','jacques_mering','sealed_letter','baggage'],
+				hint:"Rosalind needs a connection before she can travel. Begin with her letter to Adrienne, then follow her journey to Paris.",
+				fullIntroText:"After years of studying coal, Rosalind was ready for a new challenge.\nBut where would her next question take her?",
+				introText:"After years of studying coal, Rosalind was ready for a new challenge. But where would her next question take her?",
 				frames:[
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind','adrienne_weill'],['sealed_letter']),
-						solution:{setting:'paris_lab',characters:['rosalind','adrienne_weill'],items:['sealed_letter']},
+						check:(s,chars,items)=>exactMatch(s,chars,items,'london_lab',['rosalind'],['sealed_letter'])||exactMatch(s,chars,items,'london_lab',['rosalind','adrienne_weill'],['sealed_letter']),
+						solution:{setting:'london_lab',characters:['rosalind'],items:['sealed_letter']},
 						shortOutcome:'Letter to Adrienne',
-						title:'Rosalind writes to mentor Adrienne Weill: "Find a job for someone who knows very little chemistry but a lot about holes in coal."',
+						title:'Rosalind picked up her pen and wrote to her friend Adrienne, hoping to find a new place to do research.',
 						anim:'assets/images/animations/C3_2_Rosalind_Writes_Letter_ACTION_TRANSPARENT.gif',
+						animScale:1.06,
 						sound:'pencil_writing'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['adrienne_weill','jacques_mering'],['sealed_letter']),
-						solution:{setting:'paris_lab',characters:['adrienne_weill','jacques_mering'],items:['sealed_letter']},
-						shortOutcome:'Recommendation to Mering',
-						title:'Adrienne Weill stamps her recommendation and introduces Rosalind to Jacques Mering in Paris.',
-						anim:'assets/images/animations/C3_2_Document_Stamp_Preview_Rosalind_ACTION_TRANSPARENT.gif',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'london_lab',['adrienne_weill'],['sealed_letter'])||exactMatch(s,chars,items,'london_lab',['adrienne_weill','jacques_mering'],['sealed_letter']),
+						solution:{setting:'london_lab',characters:['adrienne_weill'],items:['sealed_letter']},
+						shortOutcome:'Recommendation from Adrienne',
+						title:'Adrienne thought of just the right person: Jacques Mering, a scientist with a laboratory in Paris.',
+						dialogue:{speaker:'Adrienne',text:'I think I know someone who could help',avatar:'assets/images/characters/Adrienne Weill.png'},
+						anim:'assets/images/animations/adrienne_stamps_and_hands_letter.gif',
+						animScale:0.85,
+						animStyle:'margin-bottom:-10%;',
 						sound:'paper_slide'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_station',['rosalind'],['baggage'])||exactMatch(s,chars,items,'paris_station',['rosalind'],[]),
+						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_station',['rosalind'],['baggage']),
 						solution:{setting:'paris_station',characters:['rosalind'],items:['baggage']},
 						shortOutcome:'Arrival in Paris',
-						title:'Rosalind arrives at the Paris train station with her suitcase, stepping into a new scientific world.',
+						title:'With her bags packed, Rosalind arrived in Paris. A new city and a new adventure were waiting for her.',
+						anim:'assets/images/animations/C3_2_Panel_3_Arrival_in_Paris_transparent.webm',
+						animScale:1.82,
+						animOffsetX:'17%',
+						animStyle:'margin-bottom:2%;',
 						sound:'train_whistle'
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind','jacques_mering'],[]),
 						solution:{setting:'paris_lab',characters:['rosalind','jacques_mering'],items:[]},
-						shortOutcome:'Paris laboratory entry',
-						title:'Jacques Mering welcomes Rosalind into the laboratory and introduces her to X-ray crystallography equipment.',
+						shortOutcome:'Welcomed by Mering',
+						title:'Mering welcomed Rosalind into his laboratory and showed her how X-rays could reveal hidden structures.',
 						anim:'assets/images/animations/C3_2_Rosalind_Handshake_Colleague_ACTION_TRANSPARENT.gif',
+						animScale:1.48,
+						animStyle:'margin-bottom:-20%;',
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
-						check:(s,chars)=>s==='paris_station'&&chars.includes('rosalind')&&chars.includes('jacques_mering'),
-						text:'Rosalind and Mering walk past each other as complete strangers on the station platform.',
+						check:(s,chars,items,fIdx,fState)=>chars.includes('rosalind')&&chars.includes('jacques_mering')&&(fIdx<3||(!fState||!fState[0]?.isCorrect||!fState[1]?.isCorrect)),
+						text:'Rosalind and Mering walk past each other as strangers because they have not yet been introduced.',
 						sound:'wood_thud'
+					},
+					{
+						check:(s,chars,items,fIdx,fState)=>s==='paris_station'&&chars.includes('rosalind')&&(fIdx===0||(!fState||!fState[0]?.isCorrect)),
+						text:'Rosalind wanders around Paris alone because she has no laboratory appointment.',
+						sound:'fail_thud'
+					},
+					{
+						check:(s,chars,items)=>chars.includes('jacques_mering')&&chars.includes('rosalind')&&items.includes('sealed_letter')&&!chars.includes('adrienne_weill'),
+						text:'Mering stares at a blank paper because he does not know who Rosalind is.',
+						sound:'fail_thud'
 					},
 					{
 						check:(s,chars)=>s==='paris_station'&&chars.includes('adrienne_weill'),
-						text:'Adrienne Weill stands on the train platform alone, checking her watch.',
+						text:'Adrienne Weill waits on the train platform alone.',
 						sound:'wood_thud'
-					},
-					{
-						check:(s,chars,items)=>chars.includes('jacques_mering')&&items.includes('sealed_letter')&&!chars.includes('adrienne_weill'),
-						text:'Mering stares at a blank paper because he does not know who Rosalind is.',
-						sound:'fail_thud'
 					}
 				]
 			},
@@ -205,58 +243,67 @@ const CHAPTERS_DATA=[
 				id:'act3_3',
 				chapterId:'ch3',
 				actNumber:'3.3',
-				title:'Rosalind Classifies Carbon',
+				title:'Rosalind Classifies Carbon into Graphitizing and Non-graphitizing Carbon',
 				goal:'Rosalind classifies carbon into Graphitizing and Non-graphitizing carbon!',
+				summaryHint:"First, look at the mysterious carbon sample. Then use X-rays and film to collect a pattern, and help Rosalind study it with her calculations.",
 				bgm:'tension',
 				framesCount:3,
-				availableCards:['paris_lab','rosalind','male_scientists','xray_beam','amorphous_carbon','film','math_models','carbon_chart'],
-				hint:'Colleagues struggle with disordered carbon. Rosalind shines an X-ray beam onto film, then applies math models.',
-				fullIntroText:"Rosalind now has a new way to explore the structures hidden inside materials.\r\nX-rays leave patterns on photographic film. By studying these patterns, Rosalind can investigate how carbon is arranged inside.",
-				introText:'Rosalind now has a new way to explore structures hidden inside materials: X-rays leave patterns on photographic film, revealing internal order.',
+				availableCards:['paris_lab','rosalind','male_scientists','xray_beam','amorphous_carbon','film','math_models'],
+				hint:"First, look at the mysterious carbon sample. Then use X-rays and film to collect a pattern, and help Rosalind study it with her calculations.",
+				fullIntroText:"In Paris, Rosalind began studying carbon in a new way.\nThe samples looked ordinary from the outside, but what might their hidden structures reveal?",
+				introText:"In Paris, Rosalind began studying carbon in a new way. The samples looked ordinary from the outside, but what might their hidden structures reveal?",
 				frames:[
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['male_scientists'],['amorphous_carbon']),
 						solution:{setting:'paris_lab',characters:['male_scientists'],items:['amorphous_carbon']},
-						shortOutcome:'Disordered carbon challenge',
-						title:'Other scientists cannot understand the structural pattern of disordered carbon samples.',
+						shortOutcome:'Mysterious carbon samples',
+						title:'The scientists studied their carbon samples, but their hidden structures remained a mystery.',
 						anim:'assets/images/animations/C3_3_Scientists_Confused_Discussion_ACTION_TRANSPARENT.gif',
+						animScale:1.80,
+						animStyle:'margin-bottom:-24%;',
 						sound:'wood_thud'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['xray_beam','amorphous_carbon','film']),
+						check:(s,chars,items,frame)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['xray_beam','amorphous_carbon','film'])&&(frame?.xraySolved||false),
 						solution:{setting:'paris_lab',characters:['rosalind'],items:['xray_beam','amorphous_carbon','film']},
-						shortOutcome:'X-ray beam scattering',
-						title:'Rosalind aligns a fine X-ray beam through the carbon sample, recording diffraction rings on film.',
+						shortOutcome:'X-ray pattern on film',
+						title:'Rosalind sent X-rays through a sample. A pattern appeared on the film, leaving a trail of tiny clues.',
 						anim:'assets/images/animations/C3_3_Rosalind_Adjusts_Xray_Equipment_ACTION_TRANSPARENT.gif',
-						sound:'xray_machine'
+						animScale:1.45,
+						animStyle:'margin-bottom:-18%;',
+						sound:'xray_machine',
+						triggerXrayDial:true
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['film','math_models','carbon_chart']),
-						solution:{setting:'paris_lab',characters:['rosalind'],items:['film','math_models','carbon_chart']},
-						shortOutcome:'Fourier mathematical proof',
-						title:'Using mathematical Fourier models, Rosalind proves carbon splits into graphitizing and non-graphitizing forms!',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['film','math_models']),
+						solution:{setting:'paris_lab',characters:['rosalind'],items:['film','math_models']},
+						shortOutcome:'Different carbon structures',
+						title:'Rosalind studied the patterns and found that different kinds of carbon had different structures.',
+						anim:'assets/images/animations/rosalind_fourier_writing.gif',
+						animScale:0.82,
+						animStyle:'margin-bottom:-4%;',
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
-						check:(s,chars,items)=>s==='paris_lab'&&chars.includes('rosalind')&&items.includes('film')&&items.includes('carbon_chart')&&!items.includes('math_models'),
-						text:'Rosalind looks at blurry film spots. Without math calculations, she cannot prove the atomic pattern.',
+						check:(s,chars,items)=>chars.includes('rosalind')&&items.includes('film')&&!items.includes('math_models')&&!items.includes('xray_beam'),
+						text:'Rosalind looks at the blurry film spots because without math calculations, she cannot prove the atomic pattern.',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>s==='paris_lab'&&chars.includes('male_scientists')&&items.includes('xray_beam')&&items.includes('amorphous_carbon'),
-						text:'Scientists crank the voltage dial carelessly. A blinding flash pops and ruins the film!',
+						check:(s,chars,items)=>chars.includes('male_scientists')&&items.includes('xray_beam')&&items.includes('amorphous_carbon'),
+						text:'The scientists adjust the beam but nothing happens.',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>s==='paris_lab'&&chars.includes('rosalind')&&items.includes('math_models')&&items.includes('amorphous_carbon')&&!items.includes('film'),
-						text:'Rosalind holds a pen ready to calculate, but has no diffraction data to work with.',
+						check:(s,chars,items)=>chars.includes('rosalind')&&items.includes('math_models')&&items.includes('amorphous_carbon')&&!items.includes('film'),
+						text:'Rosalind holds a pen and is ready to calculate but she has no diffraction data to work with.',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>s==='paris_lab'&&chars.includes('male_scientists')&&items.includes('film')&&items.includes('math_models'),
-						text:'The scientists look at complicated formulas with swirling question marks over their heads.',
+						check:(s,chars,items)=>chars.includes('male_scientists')&&items.includes('film')&&items.includes('math_models'),
+						text:'The scientists look at the complicated formulas with question marks over their heads.',
 						sound:'wood_thud'
 					}
 				]
@@ -265,58 +312,42 @@ const CHAPTERS_DATA=[
 				id:'act3_4',
 				chapterId:'ch3',
 				actNumber:'3.4',
-				title:"Rosalind's Belief",
+				title:"Rosalind's Philosophy of Science",
 				goal:"Rosalind's belief!",
+				summaryHint:"Find Rosalind at her desk. Then give her a letter so she can share her thoughts with her father.",
 				bgm:'paris',
-				framesCount:3,
-				availableCards:['paris_lab','snow_mountains','rosalind','male_scientists','lunch','desk','sealed_letter'],
-				hint:'Rosalind debates over lunch with colleagues, recharges hiking in the Alps, and writes a letter of faith at her desk.',
-				fullIntroText:"Paris gives Rosalind new scientific skills-and a life beyond the laboratory.\r\nBetween experiments, Rosalind enjoys discussions with colleagues, walks in the mountains, and moments of reflection.",
-				introText:'In France, Rosalind enjoyed camaraderie and equality. Answering her father’s questions on faith and science, she articulated her noble philosophy.',
+				framesCount:2,
+				availableCards:['paris_lab','rosalind','desk','sealed_letter'],
+				hint:"Find Rosalind at her desk. Then give her a letter so she can share her thoughts with her father.",
+				fullIntroText:"Science was full of questions, and Rosalind knew that finding answers took time.\nOne day, she sat down to write a letter to her father, sharing her thoughts about science and what she believed.",
+				introText:"Science was full of questions, and Rosalind knew that finding answers took time. One day, she sat down to write a letter to her father, sharing her thoughts about science and what she believed.",
 				frames:[
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind','male_scientists'],['lunch']),
-						solution:{setting:'paris_lab',characters:['rosalind','male_scientists'],items:['lunch']},
-						shortOutcome:'Lab lunch discussion',
-						title:'Rosalind and French colleagues debate scientific ideas around the lab bench over lunch.',
-						anim:'assets/images/animations/C3_4_French_Colleagues_Lunch_Debate_GameReady.gif',
-						sound:'children_laugh'
+						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['desk']),
+						solution:{setting:'paris_lab',characters:['rosalind'],items:['desk']},
+						shortOutcome:'Contemplation at desk',
+						title:'At her desk, Rosalind thought quietly about science and all the questions she still wanted to answer.',
+						anim:'assets/images/animations/C3_4_Rosalind_Contemplation_Desk.gif',
+						animScale:1.05,
+						animStyle:'margin-bottom:-2%;',
+						sound:'wood_thud'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'snow_mountains',['rosalind'],[]),
-						solution:{setting:'snow_mountains',characters:['rosalind'],items:[]},
-						shortOutcome:'Alpine mountain hike',
-						title:'Rosalind hikes through alpine snowy ridges, drawing renewed energy from the mountain air.',
-						anim:'assets/images/animations/C3_4_Rosalind_Alpine_Hiking_GameReady.gif',
-						sound:'chime'
-					},
-					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['desk','sealed_letter']),
+						check:(s,chars,items)=>exactMatch(s,chars,items,'paris_lab',['rosalind'],['desk','sealed_letter'])||exactMatch(s,chars,items,'paris_lab',['rosalind'],['sealed_letter']),
 						solution:{setting:'paris_lab',characters:['rosalind'],items:['desk','sealed_letter']},
-						shortOutcome:'Letter writing home',
-						title:'At her desk, Rosalind writes: "All that is necessary for faith is the belief that by doing our best we shall come nearer to success."',
+						shortOutcome:'Worldview letter to father',
+						title:'She wrote a letter to her father, sharing her belief that doing our best could bring us closer to understanding.',
 						anim:'assets/images/animations/C3_4_Rosalind_Reflective_Writing_Preview.gif',
-						sound:'pencil_writing'
+						animScale:1.05,
+						animStyle:'margin-bottom:-2%;',
+						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
-						check:(s,chars,items)=>s==='snow_mountains'&&chars.includes('rosalind')&&items.includes('sealed_letter'),
-						text:'A ferocious gust of mountain wind rips loose papers from her hands, scattering them down the peak!',
-						anim:'assets/images/animations/C3_4_Fail_01_Flying_Papers_GameReady.gif',
-						sound:'fail_thud'
-					},
-					{
-						check:(s,chars,items)=>chars.includes('male_scientists')&&items.includes('sealed_letter'),
-						text:'Colleagues politely turn away to preserve Franklin’s personal privacy.',
-						anim:'assets/images/animations/C3_4_Fail_02_Colleagues_Turn_Away_GameReady.gif',
+						check:(s,chars,items)=>chars.includes('rosalind')&&items.includes('sealed_letter')&&!items.includes('desk')&&s!=='paris_lab',
+						text:'Rosalind looks for a quiet desk before putting her thoughts onto paper.',
 						sound:'wood_thud'
-					},
-					{
-						check:(s,chars,items)=>s==='snow_mountains'&&chars.includes('rosalind')&&items.includes('lunch'),
-						text:'Unwrapping a sandwich on a freezing mountain peak, Rosalind shivers violently and packs it away!',
-						anim:'assets/images/animations/C3_4_Fail_03_Freezing_On_Mountain_GameReady.gif',
-						sound:'fail_thud'
 					}
 				]
 			}
@@ -325,8 +356,14 @@ const CHAPTERS_DATA=[
 	{
 		id:'ch4',
 		chapterNum:4,
-		title:'Chapter 4: DNA & Photo 51 (1951-1953)',
+		title:'Chapter 4: DNA & Photo 51 (1951–1953)',
 		bgm:'mysterious',
+		openingCutscene:{
+			title:'Chapter 4: DNA & Photo 51 (1951–1953)',
+			subtitle:"King's College London",
+			narration:'In 1951, Rosalind returns to London, where a new scientific challenge awaits. At King’s College London, Rosalind begins investigating DNA with research student Raymond Gosling.\n\nX-ray photographs offer clues to its structure, but the results depend on careful preparation.\n\n"Where should we begin?" Gosling asks.\n\n"With the conditions," Rosalind replies. "We need to know exactly what we are comparing."',
+			sound:'projector_loop'
+		},
 		acts:[
 			{
 				id:'act4_1',
@@ -334,51 +371,62 @@ const CHAPTERS_DATA=[
 				actNumber:'4.1',
 				title:'Rosalind Begins DNA Research and Isolation',
 				goal:'Rosalind begins DNA research and isolation!',
+				summaryHint:"Begin with Randall’s assignment. Then show Rosalind and Wilkins in the laboratory, followed by their different lunchtime experiences.",
 				bgm:'mysterious',
 				framesCount:4,
-				availableCards:['randall_office','common_room','basement_room','rosalind_chemist','john_randall','maurice_wilkins','assignment_letter','lunch'],
-				hint:'Director Randall gives Rosalind the assignment letter. Wilkins treats her as an assistant. Wilkins enjoys the common room, but Rosalind is excluded.',
-				fullIntroText:"Rosalind arrives with expertise and a research assignment. But unclear expectations and unequal access to academic spaces make her new workplace difficult.",
-				introText:'In 1951, Rosalind accepted a fellowship at King’s College London. Administrative ambiguity and patriarchal customs created deep friction from day one.',
+				availableCards:['randall_office','common_room','basement_room','rosalind_chemist','john_randall','maurice_wilkins','colleagues','assignment_letter','lunch'],
+				hint:"Begin with Randall’s assignment. Then show Rosalind and Wilkins in the laboratory, followed by their different lunchtime experiences.",
+				fullIntroText:"Rosalind arrived at King’s College with years of experience and an important new task.\nBut she soon discovered that working in a new place could bring challenges beyond the science itself.",
+				introText:"Rosalind arrived at King’s College with years of experience and an important new task. But she soon discovered that working in a new place could bring challenges beyond the science itself.",
 				frames:[
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'randall_office',['john_randall','rosalind_chemist'],['assignment_letter']),
 						solution:{setting:'randall_office',characters:['john_randall','rosalind_chemist'],items:['assignment_letter']},
-						shortOutcome:"Director Randall's assignment",
-						title:'Director John Randall issues an official letter appointing Rosalind to lead DNA X-ray research.',
+						shortOutcome:"Randall's assignment",
+						title:'At King’s College, Randall gave Rosalind an important new task: studying DNA with X-rays.',
+						dialogue:{speaker:'Randall',text:'Rosalind, I’d like you to study DNA using your X-ray expertise.',avatar:'assets/images/characters/John Randall.png'},
+						anim:'assets/images/animations/panel_4_1_1_transparent.webm',
+						animScale:1.40,
 						sound:'paper_slide'
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_room',['maurice_wilkins','rosalind_chemist'],[]),
 						solution:{setting:'basement_room',characters:['maurice_wilkins','rosalind_chemist'],items:[]},
-						shortOutcome:'Wilkins role misunderstanding',
-						title:'Maurice Wilkins misinterprets her appointment and assumes Rosalind was hired as his assistant.',
+						shortOutcome:'Role misunderstanding',
+						title:'Rosalind and Wilkins had different ideas about their roles, making it difficult for them to work together.',
+						dialogue:{speaker:'Rosalind',text:'I think we need to be clear about our roles',avatar:'assets/images/characters/rosalindfranklin_chemist.png'},
+						anim:'assets/images/animations/panel_4_1_2_transparent.webm',
+						animScale:1.40,
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'common_room',['maurice_wilkins'],['lunch']),
-						solution:{setting:'common_room',characters:['maurice_wilkins'],items:['lunch']},
-						shortOutcome:'Senior common room lunch',
-						title:'Wilkins and male academics enjoy lunch in King’s Senior Common Room.',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'common_room',['maurice_wilkins','colleagues'],['lunch'])||exactMatch(s,chars,items,'common_room',['maurice_wilkins'],['lunch']),
+						solution:{setting:'common_room',characters:['maurice_wilkins','colleagues'],items:['lunch']},
+						shortOutcome:'Common room lunch',
+						title:'At lunchtime, Wilkins joined his male colleagues in the senior common room, where they could talk about their research.',
+						anim:'assets/images/animations/panel_4_1_3_transparent.webm',
+						animScale:1.22,
 						sound:'card_pickup'
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_room',['rosalind_chemist'],['lunch']),
 						solution:{setting:'basement_room',characters:['rosalind_chemist'],items:['lunch']},
-						shortOutcome:'Basement laboratory focus',
-						title:'Barred from the male-only room, Rosalind eats lunch alone in her basement lab, resolute and focused.',
+						shortOutcome:'Separate lab lunch',
+						title:'Women were not allowed in the same room, so Rosalind ate separately in the laboratory.',
+						anim:'assets/images/animations/panel_4_1_5_transparent.webm',
+						animScale:1.62,
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
-						check:(s,chars)=>s==='common_room'&&chars.includes('rosalind_chemist'),
-						text:'The oak door slams shut! King’s College Common Room strictly enforces its male-only rule.',
+						check:(s,chars,items)=>s==='basement_room'&&chars.includes('rosalind_chemist')&&chars.includes('maurice_wilkins')&&items.includes('lunch'),
+						text:'An awkward silence settles over the dim basement room as neither knows what to say.',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>s==='basement_room'&&chars.includes('rosalind_chemist')&&chars.includes('maurice_wilkins')&&items.includes('lunch'),
-						text:'An awkward silence descends over the basement. Wilkins sweats nervously and scurries upstairs.',
+						check:(s,chars,items)=>s==='common_room'&&chars.includes('rosalind_chemist'),
+						text:'King’s College Senior Common Room strictly enforces its male-only rule. Rosalind is barred from entering.',
 						sound:'fail_thud'
 					}
 				]
@@ -387,48 +435,62 @@ const CHAPTERS_DATA=[
 				id:'act4_2',
 				chapterId:'ch4',
 				actNumber:'4.2',
-				title:'Rosalind Separates Two DNA States',
-				goal:'Rosalind separates two DNA states!',
+				title:'Forms A and B of DNA',
+				goal:'Rosalind discovers Form A and Form B!',
+				summaryHint:"Start with the unclear DNA results. Try the drier chamber, then the humid chamber, before comparing the two films.",
 				bgm:'mysterious',
 				framesCount:4,
 				availableCards:['basement_lab','rosalind_chemist','dna_fibers','xray_camera','dry_chamber','humid_chamber','form_a','form_b'],
-				hint:'Random humidity causes blurry films. Rosalind isolates Form A in dry air, Form B in humid air, and compares both.',
-				fullIntroText:"At the experiment table, Rosalind turns to a question she can investigate: why do DNA’s patterns change?\r\nDifferent moisture conditions produce different DNA patterns. Rosalind needs to separate the conditions before she can compare the results.",
-				introText:'Before Franklin, researchers struggled with contradictory X-ray pictures of DNA because fibers randomly gained and lost ambient moisture.',
+				hint:"Start with the unclear DNA results. Try the drier chamber, then the humid chamber, before comparing the two films.",
+				fullIntroText:"Rosalind looked carefully at her X-ray results. Some of the patterns were difficult to compare.\nCould something in the laboratory be changing the DNA?",
+				introText:"Rosalind looked carefully at her X-ray results. Some of the patterns were difficult to compare. Could something in the laboratory be changing the DNA?",
 				frames:[
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',[],['dna_fibers','xray_camera']),
-						solution:{setting:'basement_lab',characters:[],items:['dna_fibers','xray_camera']},
-						shortOutcome:'Blurry mixed patterns',
-						title:'Without humidity control, random moisture produces blurry, unreadable diffraction smears.',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','xray_camera']),
+						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['dna_fibers','xray_camera']},
+						shortOutcome:'Unclear DNA patterns',
+						title:'The DNA patterns were unclear. Rosalind suspected that moisture in the air might be changing the sample.',
+						anim:'assets/images/animations/panel_4_2_1_transparent.webm',
+						animScale:1.38,
+						animOffsetX:'11%',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','dry_chamber']),
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','dry_chamber'])||exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','dry_chamber','xray_camera']),
 						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['dna_fibers','dry_chamber']},
-						shortOutcome:'Dry Form A isolation',
-						title:'Under dry conditions (<50% humidity), Rosalind isolates Form A: crystalline diffraction spots.',
+						shortOutcome:'Form A pattern',
+						title:'In drier conditions, DNA produced a pattern Rosalind called Form A.',
+						dialogue:{speaker:'Rosalind',text:'A drier sample gives us Form A.',avatar:'assets/images/characters/rosalindfranklin_chemist.png'},
+						anim:'assets/images/animations/panel_4_2_2_transparent.webm',
+						animScale:1.40,
+						animOffsetX:'11%',
 						sound:'camera_shutter'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','humid_chamber']),
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','humid_chamber'])||exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['dna_fibers','humid_chamber','xray_camera']),
 						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['dna_fibers','humid_chamber']},
-						shortOutcome:'Humid Form B isolation',
-						title:'Under humid conditions (>75% humidity), Rosalind isolates Form B: a distinct helical cross pattern.',
+						shortOutcome:'Form B pattern',
+						title:'In more humid conditions, a different pattern appeared. Rosalind called this one Form B',
+						dialogue:{speaker:'Rosalind',text:'More moisture and now we have Form B',avatar:'assets/images/characters/rosalindfranklin_chemist.png'},
+						anim:'assets/images/animations/panel_4_2_3_transparent.webm',
+						animScale:1.40,
+						animOffsetX:'11%',
 						sound:'camera_shutter'
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['form_a','form_b']),
 						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['form_a','form_b']},
-						shortOutcome:'Two-state comparison',
-						title:'Comparing both films against the light table, Rosalind proves DNA reversibly transitions between two shapes!',
+						shortOutcome:'Two films compared',
+						title:'Rosalind placed the two films side by side. She had found an important clue: moisture could change the form of DNA.',
+						anim:'assets/images/animations/panel_4_2_4_transparent.webm',
+						animScale:1.40,
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
 						check:(s,chars,items)=>s==='basement_lab'&&chars.includes('rosalind_chemist')&&items.includes('dna_fibers')&&!items.includes('xray_camera')&&!items.includes('dry_chamber')&&!items.includes('humid_chamber'),
-						text:'Rosalind holds the fiber up to the ceiling lamp. To the naked eye, it looks like plain thread.',
+						text:'Rosalind holds the DNA fiber up to the ceiling lamp, but it looks like a plain thread without camera magnification.',
 						sound:'fail_thud'
 					}
 				]
@@ -437,59 +499,82 @@ const CHAPTERS_DATA=[
 				id:'act4_3',
 				chapterId:'ch4',
 				actNumber:'4.3',
-				title:'Watson and Crick Are Stopped from Building Their Model',
-				goal:'Watson and Crick are stopped from building their model!',
-				bgm:'tension',
-				framesCount:4,
-				availableCards:['lecture_hall','cambridge_lab','rosalind_chemist','james_watson','francis_crick','lawrence_bragg','wire_model','water'],
-				hint:'Rosalind lectures on the necessity of water. Watson and Crick build an inside-out model. Rosalind tests it, and Bragg halts them.',
-				fullIntroText:"These findings give Rosalind evidence against which proposed DNA models can be tested.\r\nWatson and Crick are building a model of DNA. But a convincing arrangement must agree with experimental findings.",
-				introText:'In 1951, Watson attended Rosalind’s lecture at King’s. Ignoring her findings on water, Watson and Crick built an inside-out model.',
+				title:'Photograph 51',
+				goal:'Rosalind and Gosling take Photo 51!',
+				summaryHint:"Prepare the DNA first, then begin the X-ray exposure. Develop the film in the darkroom before helping Rosalind examine the photograph and record her observations.",
+				bgm:'mysterious',
+				framesCount:5,
+				availableCards:['basement_lab','darkroom','rosalind_chemist','raymond_gosling','humid_chamber','xray_camera','stopwatch','film','photo_51','notebook'],
+				hint:"Prepare the DNA first, then begin the X-ray exposure. Develop the film in the darkroom before helping Rosalind examine the photograph and record her observations.",
+				fullIntroText:"Rosalind and Raymond Gosling continued working together.\nTo make a clear X-ray photograph, they would need a carefully prepared sample and a great deal of patience.",
+				introText:"Rosalind and Raymond Gosling continued working together. To make a clear X-ray photograph, they would need a carefully prepared sample and a great deal of patience.",
 				frames:[
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'lecture_hall',['rosalind_chemist','james_watson'],[]),
-						solution:{setting:'lecture_hall',characters:['rosalind_chemist','james_watson'],items:[]},
-						shortOutcome:"Rosalind's lecture on water",
-						title:'Rosalind stresses water must coat DNA exterior. Watson listens casually without taking notes.',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist','raymond_gosling'],['humid_chamber']),
+						solution:{setting:'basement_lab',characters:['rosalind_chemist','raymond_gosling'],items:['humid_chamber']},
+						shortOutcome:'Placing DNA strand',
+						title:'Rosalind and Gosling carefully placed a fine strand of DNA inside the humidity chamber.',
+						anim:'assets/images/animations/panel_4_4_1_transparent.webm',
+						animScale:1.32,
 						sound:'card_pickup'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'cambridge_lab',['james_watson','francis_crick'],['wire_model']),
-						solution:{setting:'cambridge_lab',characters:['james_watson','francis_crick'],items:['wire_model']},
-						shortOutcome:'Inside-out three-chain model',
-						title:'Watson and Crick assemble a brass model with phosphates erroneously placed on the inside.',
-						sound:'wire_collapse'
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist','raymond_gosling'],['xray_camera','stopwatch']),
+						solution:{setting:'basement_lab',characters:['rosalind_chemist','raymond_gosling'],items:['xray_camera','stopwatch']},
+						shortOutcome:'Long X-ray exposure',
+						title:'They switched on the X-rays and began the long exposure. Now, all they could do was wait.',
+						anim:'assets/images/animations/panel_4_4_2_transparent.webm',
+						animScale:1.22,
+						animOffsetX:'-1%',
+						sound:'xray_machine'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'cambridge_lab',['rosalind_chemist'],['wire_model','water']),
-						solution:{setting:'cambridge_lab',characters:['rosalind_chemist'],items:['wire_model','water']},
-						shortOutcome:'Experimental critique',
-						title:'Rosalind tests their model with water, proving an inside-out structure cannot survive in water.',
-						sound:'model_collapse'
+						check:(s,chars,items,frame)=>(exactMatch(s,chars,items,'darkroom',['raymond_gosling'],['film'])||exactMatch(s,chars,items,'darkroom',['raymond_gosling'],['film','photo_51'])||exactMatch(s,chars,items,'darkroom',['raymond_gosling'],['photo_51']))&&(frame?.darkroomSolved||false),
+						solution:{setting:'darkroom',characters:['raymond_gosling'],items:['film','photo_51']},
+						shortOutcome:'Developing Photograph 51',
+						title:'In the darkroom, Gosling developed the film. Slowly, Photograph 51 appeared.',
+						dialogue:{speaker:'Gosling',text:'Rosalind, come and look',avatar:'assets/images/characters/Raymond Gosling.png'},
+						anim:'assets/images/animations/panel_4_4_3_transparent.webm',
+						animScale:1.38,
+						animOffsetX:'-3.5%',
+						sound:'camera_shutter',
+						triggerDarkroom:true
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'cambridge_lab',['lawrence_bragg','james_watson','francis_crick'],[]),
-						solution:{setting:'cambridge_lab',characters:['lawrence_bragg','james_watson','francis_crick'],items:[]},
-						shortOutcome:"Bragg's model halt order",
-						title:'Director Lawrence Bragg strictly orders Watson and Crick to halt all DNA model-building.',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['photo_51']),
+						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['photo_51']},
+						shortOutcome:'Examining X-pattern',
+						title:'Rosalind looked closely at its X-shaped pattern. It was an important clue that DNA had a spiral-like structure.',
+						anim:'assets/images/animations/panel_4_4_4_transparent.webm',
+						animScale:1.38,
+						sound:'chime'
+					},
+					{
+						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['photo_51','notebook']),
+						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['photo_51','notebook']},
+						shortOutcome:'Recording observations',
+						title:'She opened her notebook and recorded her measurements, gathering more clues about DNA’s hidden shape.',
+						anim:'assets/images/animations/panel_4_4_5_transparent.webm',
+						animScale:1.38,
+						animOffsetX:'7.5%',
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
-						check:(s,chars,items)=>chars.includes('james_watson')&&items.includes('water')&&!chars.includes('rosalind_chemist'),
-						text:'Watson comically gulps down the demo glass of water!',
-						sound:'bubbling'
-					},
-					{
-						check:(s,chars)=>s==='lecture_hall'&&chars.includes('james_watson')&&chars.includes('francis_crick'),
-						text:'Watson and Crick try to lecture without empirical data. The audience stares with question marks.',
+						check:(s,chars,items,fIdx,fState)=>s==='darkroom'&&chars.includes('raymond_gosling')&&(items.includes('film')||items.includes('photo_51'))&&(fIdx<2||(!fState||!fState[1]?.isCorrect)),
+						text:'Gosling develops the film plate too early, resulting in a blank exposure.',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>chars.includes('lawrence_bragg')&&chars.includes('james_watson')&&items.includes('wire_model')&&!items.includes('water'),
-						text:'Bragg admires the shiny metal model before discovering its chemical failure.',
-						sound:'wood_thud'
+						check:(s,chars,items)=>s==='basement_lab'&&chars.includes('raymond_gosling')&&items.includes('xray_camera')&&!chars.includes('rosalind_chemist'),
+						text:'Gosling struggles with the delicate camera collimator alone without Franklin’s calibration.',
+						sound:'fail_thud'
+					},
+					{
+						check:(s,chars,items)=>chars.includes('rosalind_chemist')&&items.includes('notebook')&&!items.includes('photo_51'),
+						text:'Rosalind holds her pen over the blank notebook page with question marks over her head, waiting for diffraction data.',
+						sound:'fail_thud'
 					}
 				]
 			},
@@ -497,132 +582,84 @@ const CHAPTERS_DATA=[
 				id:'act4_4',
 				chapterId:'ch4',
 				actNumber:'4.4',
-				title:'Rosalind Produces Photo 51 and Decodes It',
-				goal:'Rosalind produces Photo 51 and decodes it!',
-				bgm:'mysterious',
-				framesCount:5,
-				availableCards:['basement_lab','darkroom','rosalind_chemist','raymond_gosling','humid_chamber','xray_camera','stopwatch','film','photo_51','notebook'],
-				hint:'Mount fiber in humidity chamber, run 62-hour exposure with stopwatch, develop film in darkroom, examine Photo 51, and calculate in notebook.',
-				fullIntroText:"More evidence is needed. At King’s, Rosalind and Gosling continue their experiments.\r\nA clear photograph requires a carefully prepared sample, controlled conditions, and a long X-ray exposure.",
-				introText:'In May 1952, Franklin and student Raymond Gosling set up a fine-focus camera. After 62 hours of continuous exposure, they extracted Photograph 51.',
-				frames:[
-					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist','raymond_gosling'],['humid_chamber']),
-						solution:{setting:'basement_lab',characters:['rosalind_chemist','raymond_gosling'],items:['humid_chamber']},
-						shortOutcome:'Fiber mounting in chamber',
-						title:'Rosalind and Gosling carefully mount a DNA fiber inside the precision humidity chamber.',
-						sound:'card_pickup'
-					},
-					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist','raymond_gosling'],['xray_camera','stopwatch']),
-						solution:{setting:'basement_lab',characters:['rosalind_chemist','raymond_gosling'],items:['xray_camera','stopwatch']},
-						shortOutcome:'62-hour X-ray exposure',
-						title:'They begin an unbroken 62-hour X-ray exposure, maintaining constant hydration parameters.',
-						sound:'xray_machine'
-					},
-					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'darkroom',['raymond_gosling'],['film','photo_51']),
-						solution:{setting:'darkroom',characters:['raymond_gosling'],items:['film','photo_51']},
-						shortOutcome:'Darkroom plate development',
-						title:'In the darkroom chemical bath, Gosling develops the plate, unveiling the historic Photograph 51.',
-						sound:'camera_shutter'
-					},
-					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['photo_51']),
-						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['photo_51']},
-						shortOutcome:'Photograph 51 helical analysis',
-						title:'Rosalind studies the distinctive X-shaped cross on Photograph 51: direct physical proof of a helix.',
-						sound:'chime'
-					},
-					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'basement_lab',['rosalind_chemist'],['photo_51','notebook']),
-						solution:{setting:'basement_lab',characters:['rosalind_chemist'],items:['photo_51','notebook']},
-						shortOutcome:'Notebook measurements',
-						title:'In her notebook, Rosalind calculates helical dimensions: 34Å repeat and two intertwined strands.',
-						sound:'goal_success'
-					}
-				],
-				fails:[
-					{
-						check:(s,chars,items)=>s==='darkroom'&&chars.includes('raymond_gosling')&&items.includes('film')&&!items.includes('photo_51'),
-						text:'Gosling develops the film too early. It turns out completely blank with no image.',
-						sound:'fail_thud'
-					},
-					{
-						check:(s,chars,items)=>s==='basement_lab'&&chars.includes('raymond_gosling')&&items.includes('xray_camera')&&!chars.includes('rosalind_chemist'),
-						text:'Without Rosalind’s guidance, Gosling fumbles camera alignment and misses the fiber.',
-						sound:'fail_thud'
-					},
-					{
-						check:(s,chars,items)=>chars.includes('rosalind_chemist')&&items.includes('notebook')&&!items.includes('photo_51'),
-						text:'Rosalind holds her pen over an empty page. She refuses to hypothesize without empirical data.',
-						sound:'fail_thud'
-					}
-				]
-			},
-			{
-				id:'act4_5',
-				chapterId:'ch4',
-				actNumber:'4.5',
-				title:"Rosalind's Double Helix Model Is Completed with Noble Scientific Grace",
-				goal:"Rosalind's double helix model is completed with noble scientific grace!",
+				title:"The Double Helix & Next Journey",
+				goal:"The search for DNA's structure!",
+				summaryHint:"Follow Photograph 51 and the research report as they reach Watson and Crick. Then place the model, the published papers, and Rosalind’s next journey.",
 				bgm:'sad',
 				framesCount:5,
-				availableCards:['kings_college','cavendish_lab','rosalind_chemist','maurice_wilkins','james_watson','francis_crick','max_perutz','nature_publisher','photo_51','research_report','double_helix_model','papers','baggage'],
-				hint:'Wilkins shows Photo 51 to Watson. Perutz shares the MRC report with Crick. Crick finishes the model. Nature publishes.',
-				fullIntroText:"Rosalind continues her own analysis. By March 1953, her findings point toward a two-chain helical structure with the phosphates on the outside.\r\nEvidence moves between laboratories. Photograph 51 and a report containing Franklin’s results reach Watson and Crick, helping them develop their double-helix model.",
-				introText:'In early 1953, Photograph 51 and Franklin’s MRC report reached Watson and Crick. Using her space-group data, they deduced the antiparallel double helix.',
+				availableCards:['kings_college','cavendish_lab','nature_publisher','rosalind_chemist','raymond_gosling','maurice_wilkins','james_watson','francis_crick','max_perutz','photo_51','research_report','double_helix_model','papers','baggage'],
+				hint:"Follow Photograph 51 and the research report as they reach Watson and Crick. Then place the model, the published papers, and Rosalind’s next journey.",
+				fullIntroText:"By now, scientists in different laboratories were trying to understand DNA’s structure.\nAs evidence moved between them, each new clue helped shape the search for an answer.",
+				introText:"By now, scientists in different laboratories were trying to understand DNA’s structure. As evidence moved between them, each new clue helped shape the search for an answer.",
 				frames:[
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,'kings_college',['maurice_wilkins','james_watson'],['photo_51']),
-						solution:{setting:'kings_college',characters:['maurice_wilkins','james_watson'],items:['photo_51']},
-						shortOutcome:'Photograph 51 shown to Watson',
-						title:'Wilkins retrieves Photograph 51 and reveals it to Watson without Franklin’s knowledge.',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'kings_college',['raymond_gosling','maurice_wilkins','james_watson'],['photo_51']),
+						solution:{setting:'kings_college',characters:['raymond_gosling','maurice_wilkins','james_watson'],items:['photo_51']},
+						shortOutcome:'Sharing Photograph 51',
+						title:'Wilkins showed Photograph 51 to Watson without Rosalind’s knowledge. The image gave him an important clue.',
+						anim:'assets/images/animations/panel_4_5_1_transparent.webm',
+						animScale:1.40,
 						sound:'paper_slide'
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'cavendish_lab',['max_perutz','francis_crick'],['research_report']),
 						solution:{setting:'cavendish_lab',characters:['max_perutz','francis_crick'],items:['research_report']},
-						shortOutcome:"Franklin's report shared",
-						title:'Max Perutz shares Franklin’s unpublished MRC report and measurements with Crick.',
+						shortOutcome:'Sharing the report',
+						title:'Perutz shared a report containing Rosalind’s research results with Crick, giving him more evidence to study.',
+						anim:'assets/images/animations/panel_4_5_2_transparent.webm',
+						animScale:1.40,
 						sound:'paper_slide'
 					},
 					{
 						check:(s,chars,items)=>exactMatch(s,chars,items,'cavendish_lab',['francis_crick'],['research_report','double_helix_model']),
 						solution:{setting:'cavendish_lab',characters:['francis_crick'],items:['research_report','double_helix_model']},
-						shortOutcome:'Antiparallel model assembly',
-						title:'Using Franklin’s space-group symmetry, Crick deduces the two strands run antiparallel.',
+						shortOutcome:'Developing the model',
+						title:'Watson and Crick brought the clues together as they developed their model of DNA.',
+						anim:'assets/images/animations/panel_4_5_3_transparent.webm',
+						animScale:1.40,
+						animOffsetX:'4.8%',
 						sound:'wire_collapse'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,['cavendish_lab','kings_college'],['nature_publisher'],['papers']),
-						solution:{setting:'cavendish_lab',characters:['nature_publisher'],items:['papers']},
-						shortOutcome:'Nature April 1953 publication',
-						title:'Nature publishes Watson and Crick’s model alongside Franklin and Gosling’s foundational paper in April 1953.',
+						check:(s,chars,items)=>(s==='nature_publisher'||s==='cavendish_lab')&&exactMatch(s,chars,items,s,[],['papers']),
+						solution:{setting:'nature_publisher',characters:[],items:['papers']},
+						shortOutcome:'Published in Nature',
+						title:'In 1953, their model was published alongside related papers, including Rosalind and Gosling’s research.',
+						anim:'assets/images/animations/panel_4_5_4_transparent.webm',
+						animScale:1.38,
 						sound:'applause'
 					},
 					{
-						check:(s,chars,items)=>exactMatch(s,chars,items,['kings_college','cavendish_lab'],['rosalind_chemist'],['double_helix_model','baggage']),
-						solution:{setting:'kings_college',characters:['rosalind_chemist'],items:['double_helix_model','baggage']},
-						shortOutcome:'Birkbeck virus research',
-						title:'With scientific dignity, Rosalind acknowledges the completed model and departs for Birkbeck to study viruses.',
+						check:(s,chars,items)=>exactMatch(s,chars,items,'cavendish_lab',['rosalind_chemist'],['double_helix_model','baggage']),
+						solution:{setting:'cavendish_lab',characters:['rosalind_chemist'],items:['double_helix_model','baggage']},
+						shortOutcome:'Next adventure at Birkbeck',
+						title:'Rosalind saw the completed model, then packed her bags. Her next adventure awaited at Birkbeck, where she would study viruses.',
+						anim:'assets/images/animations/panel_4_5_5_transparent.webm',
+						animScale:1.30,
+						animOffsetX:'-11.5%',
 						sound:'goal_success'
 					}
 				],
 				fails:[
 					{
-						check:(s,chars,items)=>chars.includes('james_watson')&&chars.includes('francis_crick')&&items.includes('double_helix_model')&&!items.includes('research_report'),
-						text:'Watson and Crick attempt to build without Franklin’s crystallographic data; the strands fail to align!',
-						sound:'model_collapse'
-					},
-					{
-						check:(s,chars,items)=>chars.includes('rosalind_chemist')&&items.includes('baggage')&&s==='kings_college'&&!items.includes('double_helix_model'),
-						text:'Rosalind refuses to leave King’s College before completing her scientific mission.',
+						check:(s,chars,items)=>chars.includes('james_watson')&&items.includes('research_report'),
+						text:'Watson is baffled by the complex crystallographic formulas, shrugs, pushes the report aside, and points toward Crick.',
 						sound:'fail_thud'
 					},
 					{
-						check:(s,chars,items)=>chars.includes('maurice_wilkins')&&chars.includes('james_watson')&&chars.includes('rosalind_chemist')&&items.includes('photo_51'),
-						text:'Hearing Rosalind’s footsteps, Wilkins and Watson panic and hide Photo 51 behind their backs!',
+						check:(s,chars,items)=>s==='kings_college'&&chars.includes('francis_crick')&&items.includes('photo_51'),
+						text:'Crick stands bewildered with a "?" over his head. (Francis Crick works in Cambridge, not at King\'s College!).',
+						showQuestion:true,
+						sound:'wood_thud'
+					},
+					{
+						check:(s,chars,items)=>chars.includes('maurice_wilkins')&&items.includes('photo_51')&&(!chars.includes('raymond_gosling')||!chars.includes('james_watson')),
+						text:'Wilkins holds the photograph hesitantly, unsure whom to show it to.',
+						sound:'fail_thud'
+					},
+					{
+						check:(s,chars,items,fIdx)=>chars.includes('rosalind_chemist')&&items.includes('baggage')&&fIdx<3,
+						text:'Rosalind firmly shakes her head and sets her suitcase down, refusing to depart King\'s College before her DNA research is published.',
 						sound:'fail_thud'
 					}
 				]

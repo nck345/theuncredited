@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="filmGlowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141f17"/>
+      <stop offset="70%" stop-color="#0a100c"/>
+      <stop offset="100%" stop-color="#020403"/>
+    </radialGradient>
+    <radialGradient id="spotGlowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#e2f1db"/>
+      <stop offset="80%" stop-color="#7eb075"/>
+      <stop offset="100%" stop-color="#7eb075" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Film Plate Background -->
+  <rect x="16" y="16" width="480" height="480" rx="16" fill="url(#filmGlowA)" stroke="#4a5568" stroke-width="6"/>
+
+  <!-- Collimator Beam Center Lead Stop -->
+  <circle cx="256" cy="256" r="30" fill="#000000" stroke="#2d3748" stroke-width="4"/>
+  <rect x="252" y="256" width="8" height="235" fill="#1a202c"/>
+
+  <!-- Form A Crystalline Monoclinic Diffraction Grid -->
+  <!-- Layer Lines & Rectangular Grid Lines (Faint Guide) -->
+  <g stroke="#243828" stroke-width="1" stroke-dasharray="3,3" opacity="0.6">
+    <line x1="80" y1="130" x2="432" y2="130"/>
+    <line x1="80" y1="170" x2="432" y2="170"/>
+    <line x1="80" y1="210" x2="432" y2="210"/>
+    <line x1="80" y1="302" x2="432" y2="302"/>
+    <line x1="80" y1="342" x2="432" y2="342"/>
+    <line x1="80" y1="382" x2="432" y2="382"/>
+  </g>
+
+  <!-- Sharp, Discrete Crystalline Bragg Spots (Form A) -->
+  <g id="form-a-bragg-spots">
+    <!-- Row 1 (y=130) -->
+    <ellipse cx="140" cy="130" rx="9" ry="6" fill="url(#spotGlowA)"/>
+    <ellipse cx="180" cy="130" rx="11" ry="7" fill="url(#spotGlowA)"/>
+    <ellipse cx="220" cy="130" rx="14" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="292" cy="130" rx="14" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="332" cy="130" rx="11" ry="7" fill="url(#spotGlowA)"/>
+    <ellipse cx="372" cy="130" rx="9" ry="6" fill="url(#spotGlowA)"/>
+
+    <!-- Row 2 (y=170) -->
+    <ellipse cx="120" cy="170" rx="8" ry="6" fill="url(#spotGlowA)"/>
+    <ellipse cx="160" cy="170" rx="13" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="200" cy="170" rx="16" ry="10" fill="url(#spotGlowA)"/>
+    <ellipse cx="312" cy="170" rx="16" ry="10" fill="url(#spotGlowA)"/>
+    <ellipse cx="352" cy="170" rx="13" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="392" cy="170" rx="8" ry="6" fill="url(#spotGlowA)"/>
+
+    <!-- Row 3 (y=210) -->
+    <ellipse cx="150" cy="210" rx="12" ry="7" fill="url(#spotGlowA)"/>
+    <ellipse cx="190" cy="210" rx="15" ry="9" fill="url(#spotGlowA)"/>
+    <ellipse cx="322" cy="210" rx="15" ry="9" fill="url(#spotGlowA)"/>
+    <ellipse cx="362" cy="210" rx="12" ry="7" fill="url(#spotGlowA)"/>
+
+    <!-- Equatorial Dense Reflections (y=256) -->
+    <ellipse cx="110" cy="256" rx="12" ry="9" fill="url(#spotGlowA)"/>
+    <ellipse cx="150" cy="256" rx="16" ry="11" fill="url(#spotGlowA)"/>
+    <ellipse cx="190" cy="256" rx="18" ry="12" fill="url(#spotGlowA)"/>
+    <ellipse cx="322" cy="256" rx="18" ry="12" fill="url(#spotGlowA)"/>
+    <ellipse cx="362" cy="256" rx="16" ry="11" fill="url(#spotGlowA)"/>
+    <ellipse cx="402" cy="256" rx="12" ry="9" fill="url(#spotGlowA)"/>
+
+    <!-- Row 4 (y=302) -->
+    <ellipse cx="150" cy="302" rx="12" ry="7" fill="url(#spotGlowA)"/>
+    <ellipse cx="190" cy="302" rx="15" ry="9" fill="url(#spotGlowA)"/>
+    <ellipse cx="322" cy="302" rx="15" ry="9" fill="url(#spotGlowA)"/>
+    <ellipse cx="362" cy="302" rx="12" ry="7" fill="url(#spotGlowA)"/>
+
+    <!-- Row 5 (y=342) -->
+    <ellipse cx="120" cy="342" rx="8" ry="6" fill="url(#spotGlowA)"/>
+    <ellipse cx="160" cy="342" rx="13" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="200" cy="342" rx="16" ry="10" fill="url(#spotGlowA)"/>
+    <ellipse cx="312" cy="342" rx="16" ry="10" fill="url(#spotGlowA)"/>
+    <ellipse cx="352" cy="342" rx="13" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="392" cy="342" rx="8" ry="6" fill="url(#spotGlowA)"/>
+
+    <!-- Row 6 (y=382) -->
+    <ellipse cx="140" cy="382" rx="9" ry="6" fill="url(#spotGlowA)"/>
+    <ellipse cx="180" cy="382" rx="11" ry="7" fill="url(#spotGlowA)"/>
+    <ellipse cx="220" cy="382" rx="14" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="292" cy="382" rx="14" ry="8" fill="url(#spotGlowA)"/>
+    <ellipse cx="332" cy="382" rx="11" ry="7" fill="url(#spotGlowA)"/>
+    <ellipse cx="372" cy="382" rx="9" ry="6" fill="url(#spotGlowA)"/>
+  </g>
+
+  <!-- Film Label Header -->
+  <rect x="80" y="30" width="352" height="40" rx="8" fill="#1e3a2b" stroke="#7eb075" stroke-width="2"/>
+  <text x="256" y="56" font-family="'KoPub Batang', serif" font-size="18" fill="#e2f1db" text-anchor="middle" font-weight="bold">FORM A FILM (CRYSTALLINE)</text>
+</svg>

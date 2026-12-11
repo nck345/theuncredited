@@ -3,10 +3,10 @@ class AudioManager{
 		this.bgm=null;
 		this.bgmName='';
 		this.isMuted=false;
-		this.bgmVolume=0.45;
-		this.sfxVolume=0.7;
+		this.bgmVolume=0.18;
+		this.sfxVolume=0.22;
 		this.audioContext=null;
-		this.sounds={};
+		this.fadeInterval=null;
 		this.initAudioMap();
 	}
 	initAudioMap(){
@@ -35,53 +35,109 @@ class AudioManager{
 			heart_monitor:'assets/audio/sfx/Heart_monitor_slow.mp3',
 			rocket:'assets/audio/sfx/Rocket_launch.mp3'
 		};
-		const bgmList={
-			wartime:'assets/audio/bgm/bgm_chp3_wartime_london.mp3',
-			paris:'assets/audio/bgm/bgm_chp3_paris_laboratory.wav',
-			tension:'assets/audio/bgm/Chp3-bgm-tension.mp3',
-			mysterious:'assets/audio/bgm/Chp4-bgm-mysterious.mp3',
-			sad:'assets/audio/bgm/Chp5 bgm sad.mp3',
-			dreamy:'assets/audio/bgm/Chp6 bgm dreamy.mp3'
-		};
+		// BGM disabled per user request; SFX kept active.
 		this.sfxPaths=sfxList;
-		this.bgmPaths=bgmList;
+		this.bgmPaths={};
 	}
 	ensureContext(){
 		if(!this.audioContext){
 			const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-			if(AudioContextClass) this.audioContext=new AudioContextClass();
+			if(AudioContextClass){
+				this.audioContext=new AudioContextClass();
+			}
 		}
-		if(this.audioContext&&this.audioContext.state==='suspended') this.audioContext.resume();
+		if(this.audioContext&&this.audioContext.state==='suspended'){
+			this.audioContext.resume().catch(()=>{});
+		}
 	}
 	playSFX(name){
 		if(this.isMuted) return;
 		this.ensureContext();
 		const path=this.sfxPaths[name];
-		if(!path) return;
+		if(!path){
+			this.playSynthesizedSFX(name);
+			return;
+		}
 		try{
 			const audio=new Audio(path);
-			audio.volume=this.sfxVolume;
-			audio.play().catch(()=>{});
+			let vol=this.sfxVolume;
+			if(name==='fail_thud'||name==='wood_thud'){
+				vol*=0.22;
+			}else if(name==='bomb_explosion'||name==='model_collapse'||name==='wire_collapse'){
+				vol*=0.12;
+			}else if(name==='button_click'||name==='card_pickup'||name==='paper_slide'){
+				vol*=0.35;
+			}else if(name==='goal_success'||name==='chime'){
+				vol*=0.35;
+			}
+			audio.volume=Math.max(0.01, Math.min(1, vol));
+			audio.play().catch(()=>{
+				this.playSynthesizedSFX(name);
+			});
+		}catch(e){
+			this.playSynthesizedSFX(name);
+		}
+	}
+	playSynthesizedSFX(name){
+		if(this.isMuted||!this.audioContext) return;
+		try{
+			const ctx=this.audioContext;
+			const now=ctx.currentTime;
+			const filter=ctx.createBiquadFilter();
+			filter.type='lowpass';
+			filter.frequency.setValueAtTime(1800,now);
+			filter.connect(ctx.destination);
+
+			if(name==='button_click'||name==='card_pickup'||name==='paper_slide'){
+				const osc=ctx.createOscillator();
+				const gain=ctx.createGain();
+				osc.type='triangle';
+				osc.frequency.setValueAtTime(280,now);
+				osc.frequency.exponentialRampToValueAtTime(130,now+0.04);
+				gain.gain.setValueAtTime(0.04*this.sfxVolume,now);
+				gain.gain.exponentialRampToValueAtTime(0.001,now+0.04);
+				osc.connect(gain);
+				gain.connect(filter);
+				osc.start(now);
+				osc.stop(now+0.05);
+			}else if(name==='goal_success'||name==='chime'){
+				const freqs=[523.25, 659.25, 783.99, 987.77];
+				freqs.forEach((f,idx)=>{
+					const osc=ctx.createOscillator();
+					const gain=ctx.createGain();
+					osc.type='sine';
+					osc.frequency.setValueAtTime(f,now+idx*0.08);
+					gain.gain.setValueAtTime(0.05*this.sfxVolume,now+idx*0.08);
+					gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.08+0.5);
+					osc.connect(gain);
+					gain.connect(filter);
+					osc.start(now+idx*0.08);
+					osc.stop(now+idx*0.08+0.55);
+				});
+			}else if(name==='fail_thud'){
+				const osc=ctx.createOscillator();
+				const gain=ctx.createGain();
+				osc.type='sine';
+				osc.frequency.setValueAtTime(220,now);
+				osc.frequency.exponentialRampToValueAtTime(261.63,now+0.15);
+				gain.gain.setValueAtTime(0.03*this.sfxVolume,now);
+				gain.gain.exponentialRampToValueAtTime(0.001,now+0.25);
+				osc.connect(gain);
+				gain.connect(filter);
+				osc.start(now);
+				osc.stop(now+0.26);
+			}
 		}catch(e){}
 	}
 	playBGM(name){
-		if(this.bgmName===name&&this.bgm&&!this.bgm.paused) return;
-		this.ensureContext();
-		const path=this.bgmPaths[name];
-		if(!path) return;
-		if(this.bgm){
-			this.bgm.pause();
-			this.bgm=null;
-		}
-		this.bgmName=name;
-		try{
-			this.bgm=new Audio(path);
-			this.bgm.loop=true;
-			this.bgm.volume=this.isMuted?0:this.bgmVolume;
-			this.bgm.play().catch(()=>{});
-		}catch(e){}
+		// BGM disabled: ensure no background music plays while keeping SFX intact.
+		this.stopBGM();
 	}
 	stopBGM(){
+		if(this.fadeInterval){
+			clearInterval(this.fadeInterval);
+			this.fadeInterval=null;
+		}
 		if(this.bgm){
 			this.bgm.pause();
 			this.bgm=null;
@@ -102,4 +158,3 @@ class AudioManager{
 	}
 }
 window.audioMgr=new AudioManager();
-

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="dryGlass" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="30%" stop-color="#e2f1f8" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#b6d8ea" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#6ba0be" stop-opacity="0.8"/>
+    </radialGradient>
+    <linearGradient id="dryBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5568"/>
+      <stop offset="50%" stop-color="#2d3748"/>
+      <stop offset="100%" stop-color="#1a202c"/>
+    </linearGradient>
+    <linearGradient id="brassMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b7791f"/>
+      <stop offset="40%" stop-color="#ecc94b"/>
+      <stop offset="80%" stop-color="#b7791f"/>
+      <stop offset="100%" stop-color="#744210"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base Shadow -->
+  <ellipse cx="256" cy="460" rx="170" ry="32" fill="#000000" opacity="0.3"/>
+
+  <!-- Heavy Laboratory Base -->
+  <rect x="140" y="420" width="232" height="42" rx="10" fill="url(#dryBase)" stroke="#1a202c" stroke-width="4"/>
+  <rect x="160" y="410" width="192" height="14" fill="url(#brassMetal)" stroke="#744210" stroke-width="2"/>
+
+  <!-- Desiccator Lower Basin (Holds Silica Gel) -->
+  <path d="M 150 410 L 150 340 Q 150 310 180 300 L 332 300 Q 362 310 362 340 L 362 410 Z" fill="#2d3748" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Blue Anhydrous Silica Gel Crystals in Lower Basin -->
+  <g id="silica-beads">
+    <circle cx="180" cy="360" r="12" fill="#3182ce" stroke="#2b6cb0" stroke-width="2"/>
+    <circle cx="210" cy="370" r="14" fill="#2b6cb0" stroke="#1a365d" stroke-width="2"/>
+    <circle cx="240" cy="355" r="13" fill="#4299e1" stroke="#2b6cb0" stroke-width="2"/>
+    <circle cx="275" cy="368" r="15" fill="#3182ce" stroke="#1a365d" stroke-width="2"/>
+    <circle cx="310" cy="358" r="13" fill="#2b6cb0" stroke="#1a365d" stroke-width="2"/>
+    <circle cx="335" cy="370" r="12" fill="#4299e1" stroke="#2b6cb0" stroke-width="2"/>
+
+    <circle cx="195" cy="385" r="14" fill="#2b6cb0" stroke="#1a365d" stroke-width="2"/>
+    <circle cx="225" cy="392" r="15" fill="#3182ce" stroke="#1a365d" stroke-width="2"/>
+    <circle cx="260" cy="385" r="13" fill="#4299e1" stroke="#2b6cb0" stroke-width="2"/>
+    <circle cx="295" cy="390" r="14" fill="#3182ce" stroke="#1a365d" stroke-width="2"/>
+    <circle cx="325" cy="388" r="13" fill="#2b6cb0" stroke="#1a365d" stroke-width="2"/>
+  </g>
+
+  <!-- Perforated Ceramic Separator Plate -->
+  <rect x="156" y="296" width="200" height="12" rx="4" fill="#e2e8f0" stroke="#a0aec0" stroke-width="2"/>
+  <circle cx="190" cy="302" r="3" fill="#718096"/>
+  <circle cx="220" cy="302" r="3" fill="#718096"/>
+  <circle cx="256" cy="302" r="3" fill="#718096"/>
+  <circle cx="292" cy="302" r="3" fill="#718096"/>
+  <circle cx="322" cy="302" r="3" fill="#718096"/>
+
+  <!-- Upper Glass Bell Jar Chamber -->
+  <path d="M 160 296 L 160 140 Q 160 70 256 70 Q 352 70 352 140 L 352 296 Z" fill="url(#dryGlass)" stroke="#4a5568" stroke-width="5"/>
+
+  <!-- Brass DNA Specimen Collet & Holder Inside -->
+  <rect x="251" y="100" width="10" height="90" fill="url(#brassMetal)" stroke="#744210" stroke-width="1.5"/>
+  <rect x="236" y="190" width="40" height="10" rx="3" fill="url(#brassMetal)" stroke="#744210" stroke-width="1.5"/>
+
+  <!-- Taut Dry DNA Fiber Specimen -->
+  <line x1="256" y1="200" x2="256" y2="280" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="256" cy="240" r="4" fill="#ecc94b"/>
+
+  <!-- Dry Nitrogen Valve & Gauge on Side -->
+  <rect x="352" y="190" width="45" height="14" fill="url(#brassMetal)" stroke="#744210" stroke-width="2"/>
+  <circle cx="415" cy="197" r="28" fill="#ffffff" stroke="#2d3748" stroke-width="4"/>
+  <circle cx="415" cy="197" r="24" fill="#f7fafc"/>
+  <!-- Hygrometer Scale (Reading Low Humidity: 40%) -->
+  <line x1="415" y1="197" x2="400" y2="182" stroke="#e53e3e" stroke-width="3" stroke-linecap="round"/>
+  <text x="415" y="212" font-family="sans-serif" font-size="10" fill="#2d3748" text-anchor="middle" font-weight="bold">DRY 45%</text>
+
+  <!-- Glass Highlight Reflexes -->
+  <path d="M 180 130 Q 180 90 230 82" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.8"/>
+  <line x1="175" y1="150" x2="175" y2="270" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Badge / Label -->
+  <rect x="116" y="20" width="280" height="38" rx="8" fill="#2b6cb0" stroke="#ffffff" stroke-width="3"/>
+  <text x="256" y="45" font-family="'KoPub Batang', serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">DRY CHAMBER (FORM A)</text>
+</svg>

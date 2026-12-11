@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>The Rosalind Franklin Story - Storyteller Puzzle</title>
+	<title>The Uncredited - Storyteller Puzzle</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -16,9 +16,9 @@
 <body>
 	<div class="book-cover-screen" id="bookCoverScreen">
 		<div class="cover-book-frame">
-			<div class="cover-top-tag">A HISTORICAL STORYTELLER PUZZLE</div>
+			<div class="cover-top-tag">A STORYTELLER PUZZLE GAME</div>
 			<div class="cover-headings">
-				<h1 class="cover-title">THE ROSALIND<br>FRANKLIN STORY</h1>
+				<h1 class="cover-title">THE UNCREDITED</h1>
 				<div class="cover-subtitle">"The Girls Behind Her"</div>
 			</div>
 			<div class="cover-avatar-wrap">
@@ -27,7 +27,6 @@
 			<button class="cover-open-btn" id="coverOpenBtn">
 				<span>📖</span> OPEN STORYBOOK
 			</button>
-			<div class="cover-footer-text">MEDIA, TECHNOLOGY & SOCIETY • GROUP J • DEMO</div>
 		</div>
 	</div>
 
@@ -58,9 +57,10 @@
 			<div class="gold-filigree-br"></div>
 			<div class="act-header">
 				<h2 class="act-title" id="actTitle">Act 3.1: Rosalind Creates Gas Mask Filters</h2>
-				<p class="act-goal" id="actGoal">Protective filters are an important wartime concern. At BCURA, Rosalind investigates how the hidden structure of coal affects the way gases enter it.</p>
+				<p class="act-goal" id="actGoal">Start with the soldiers and their gas masks. Then help Rosalind study coal with helium before returning to the question of protection.</p>
 				<div class="solved-stamp" id="solvedStamp">CROWN CLEAR</div>
 			</div>
+			<div id="tutorialHost"></div>
 			<div class="comic-strip" id="panelsRow"></div>
 			<div class="stage-footer">
 				<button class="hud-btn" id="prevActBtn">← Previous Act</button>
@@ -100,7 +100,9 @@
 	<script src="src/js/engine.js"></script>
 	<script src="src/js/minigames.js"></script>
 	<script src="src/js/codex.js"></script>
+	<script src="src/js/cutsceneData.js"></script>
 	<script src="src/js/cutscenes.js"></script>
+	<script src="src/js/tutorial.js"></script>
 	<script src="src/js/ui.js"></script>
 	<script src="src/js/app.js"></script>
 </body>

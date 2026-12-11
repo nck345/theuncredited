@@ -11,7 +11,7 @@
 	--panel-bg:#ebe2cb;
 	--card-bg:#ffffff;
 	--shadow-soft:0 4px 16px rgba(0,0,0,0.35);
-	--char-h:clamp(195px, 32vh, 260px);
+	--char-h:clamp(220px, 36vh, 285px);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-style:normal!important;}
 html,body{
@@ -109,10 +109,12 @@ html,body{
 	letter-spacing:0.5px;
 }
 .act-goal{
-	font-size:0.85rem;
+	font-size:0.86rem;
+	line-height:1.35;
 	color:var(--crimson);
-	margin-top:2px;
+	margin:2px auto 0;
 	font-family:'KoPub Batang',serif;
+	max-width:calc(100% - 340px);
 }
 .solved-stamp{
 	position:absolute;
@@ -258,7 +260,17 @@ html,body{
 }
 .placed-entity-sprite.entity-character.item-rosalind img,
 .placed-entity-sprite.entity-character.item-rosalind_chemist img{
-	height:calc(var(--char-h) * 0.94)!important;
+	height:calc(var(--char-h) * 0.98)!important;
+}
+.placed-entity-sprite.entity-character.item-maurice_wilkins img,
+.placed-entity-sprite.entity-character.item-raymond_gosling img,
+.placed-entity-sprite.entity-character.item-max_perutz img{
+	height:calc(var(--char-h) * 1.18)!important;
+}
+.placed-entity-sprite.entity-character.item-james_watson img,
+.placed-entity-sprite.entity-character.item-francis_crick img,
+.placed-entity-sprite.entity-character.item-john_randall img{
+	height:calc(var(--char-h) * 1.12)!important;
 }
 .placed-entity-sprite.item-helium_cylinder img{
 	height:calc(var(--char-h) * 0.80)!important;
@@ -355,44 +367,61 @@ html,body{
 	display:flex;
 	align-items:flex-end;
 	justify-content:center;
-	padding-bottom:10px;
+	padding-bottom:4px;
 	z-index:4;
 	pointer-events:auto;
 	cursor:pointer;
 }
 .anim-reaction{
-	max-height:85%;
-	max-width:92%;
+	max-height:92%;
+	max-width:96%;
 	object-fit:contain;
 	object-position:bottom center;
+	background:transparent;
+	border:none;
+	outline:none;
 	filter:drop-shadow(0 4px 10px rgba(0,0,0,0.6));
 }
 .rosalind-speech{
 	position:absolute;
-	top:6px;
+	top:28px;
 	left:50%;
 	transform:translateX(-50%);
-	background:rgba(255,255,255,0.96);
+	background:rgba(255,255,255,0.97);
 	border:2px solid var(--gold);
 	border-radius:6px;
-	padding:4px 8px;
+	padding:4px 10px;
 	display:flex;
 	align-items:center;
-	gap:6px;
+	gap:8px;
 	z-index:10;
-	font-size:0.75rem;
+	font-size:0.68rem;
 	font-weight:700;
 	color:#2c1b10;
-	box-shadow:0 3px 8px rgba(0,0,0,0.4);
-	white-space:nowrap;
+	box-shadow:0 3px 10px rgba(0,0,0,0.4);
+	max-width:92%;
+	white-space:normal;
+	line-height:1.22;
+	pointer-events:auto;
+	cursor:pointer;
+	font-family:'KoPub Batang',serif;
 }
 .rosalind-speech.hidden{display:none;}
-.speech-avatar{width:22px;height:22px;object-fit:contain;}
+.speech-avatar{
+	width:26px;
+	height:26px;
+	border-radius:50%;
+	object-fit:contain;
+	flex-shrink:0;
+	background:#f0e6d6;
+	border:1px solid var(--gold);
+}
 .frame-caption{
-	height:44px;
-	min-height:44px;
-	padding:4px 8px;
-	font-size:0.78rem;
+	height:56px;
+	min-height:56px;
+	max-height:56px;
+	padding:4px 14px;
+	font-size:0.65rem;
 	line-height:1.25;
 	color:#2a1f18;
 	background:#fbf8f0;
@@ -402,6 +431,9 @@ html,body{
 	justify-content:center;
 	text-align:center;
 	font-family:'KoPub Batang',serif;
+	box-sizing:border-box;
+	overflow:hidden;
+	word-break:normal;
 }
 .cards-tray-section{
 	height:106px;
@@ -592,4 +624,108 @@ html,body{
 	background:var(--gold)!important;
 	color:#1a110a!important;
 	font-weight:700;
+}
+
+/* Rosalind Common Room Rejection Shake & Banner */
+@keyframes shakeReject {
+	0%, 100% { transform: translateX(0); }
+	15%, 45%, 75% { transform: translateX(-8px); }
+	30%, 60%, 90% { transform: translateX(8px); }
+}
+.comic-frame.frame-bounce-reject {
+	animation: shakeReject 0.5s cubic-bezier(.36,.07,.19,.97) both;
+	box-shadow: 0 0 16px rgba(220, 38, 38, 0.8) !important;
+	border-color: #ef4444 !important;
+}
+.reject-speech-bubble {
+	position: absolute;
+	top: 28px;
+	left: 6%;
+	right: 6%;
+	background: #991b1b;
+	color: #fff;
+	padding: 6px 10px;
+	border-radius: 6px;
+	font-size: 0.72rem;
+	font-family: 'KoPub Batang', serif;
+	font-weight: 700;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+	z-index: 100;
+	border: 2px solid #f87171;
+	pointer-events: none;
+	white-space: normal;
+	text-align: center;
+}
+
+/* Discovery Golden Popup Modal */
+.discovery-modal-card {
+	max-width: 480px;
+	background: linear-gradient(135deg, #1c140d 0%, #2e2014 50%, #150e09 100%) !important;
+	border: 3px solid #d4af37 !important;
+	box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), 0 20px 40px rgba(0,0,0,0.9) !important;
+	text-align: center;
+	padding: 24px 28px !important;
+	border-radius: 12px;
+	animation: in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.discovery-badge {
+	color: #d4af37;
+	font-family: 'Pixelify Sans', monospace;
+	font-size: 0.85rem;
+	letter-spacing: 0.1em;
+	margin-bottom: 8px;
+	text-shadow: 0 0 10px rgba(212,175,55,0.7);
+}
+.discovery-title {
+	font-family: 'KoPub Batang', serif;
+	color: #fff6dc;
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin-bottom: 14px;
+}
+.discovery-img-wrap {
+	position: relative;
+	display: inline-block;
+	margin: 10px auto 16px;
+}
+.discovery-img {
+	width: 160px;
+	height: 160px;
+	object-fit: contain;
+	border-radius: 8px;
+	border: 2px solid #d4af37;
+	background: #000;
+	box-shadow: 0 0 25px rgba(212,175,55,0.8);
+	position: relative;
+	z-index: 2;
+}
+.discovery-glow {
+	position: absolute;
+	inset: -15px;
+	background: radial-gradient(circle, rgba(212,175,55,0.4) 0%, rgba(212,175,55,0) 70%);
+	z-index: 1;
+	animation: pulse 2s infinite alternate;
+}
+.discovery-desc {
+	color: #e8d8be;
+	font-family: 'KoPub Batang', serif;
+	font-size: 0.85rem;
+	line-height: 1.45;
+	margin-bottom: 18px;
+}
+.discovery-continue-btn {
+	background: linear-gradient(180deg, #d4af37 0%, #aa820a 100%) !important;
+	color: #1a1005 !important;
+	font-weight: 700;
+	border: 1px solid #ffd700 !important;
+	padding: 10px 22px;
+	border-radius: 6px;
+	font-size: 0.95rem;
+	cursor: pointer;
+	box-shadow: 0 4px 15px rgba(212,175,55,0.5);
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+.discovery-continue-btn:hover {
+	transform: scale(1.04);
+	box-shadow: 0 6px 22px rgba(212,175,55,0.8);
 }

@@ -1,4 +1,4 @@
-.book-cover-screen{
+﻿.book-cover-screen{
 	position:fixed;
 	inset:0;
 	background:#200a0d radial-gradient(circle at center,#331016 0%,#150508 100%);
@@ -23,7 +23,7 @@
 	flex-direction:column;
 	align-items:center;
 	justify-content:space-between;
-	padding:32px 24px;
+	padding:36px 24px 52px;
 	outline:1px solid #997a15;
 	outline-offset:-8px;
 	text-align:center;
@@ -160,6 +160,7 @@
 	color:#1f1610;
 	min-height:90px;
 	font-family:'KoPub Batang',serif;
+	white-space:pre-line;
 }
 .cutscene-footer{
 	margin-top:14px;
@@ -190,3 +191,200 @@
 	transition:all 0.15s;
 }
 .secondary-btn:hover{background:#543c28;color:#fff;}
+
+
+/* Graphic Cutscene Stage & Elements */
+.graphic-cutscene-modal{
+	max-width:960px !important;
+	width:95vw !important;
+	background:#18241c !important;
+	border:3px solid #5A7F5A !important;
+	padding:14px !important;
+	box-shadow:0 12px 36px rgba(0,0,0,0.85) !important;
+}
+.cutscene-iframe-modal{
+	max-width:1040px !important;
+	width:96vw !important;
+	padding:12px 14px 14px !important;
+}
+.cutscene-iframe-wrapper{
+	position:relative;
+	width:100%;
+	height:min(76vh, 660px);
+	min-height:480px;
+	background:#1b1714;
+	border:3px solid #5A7F5A;
+	border-radius:4px;
+	overflow:hidden;
+	box-shadow:4px 4px 0 #5A7F5A;
+}
+.cutscene-iframe{
+	width:100%;
+	height:100%;
+	border:none;
+	display:block;
+	background:#1b1714;
+}
+.graphic-cutscene-container{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	gap:10px;
+	width:100%;
+}
+.graphic-cutscene-header{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	width:100%;
+	border-bottom:1px solid rgba(255,255,255,0.15);
+	padding-bottom:6px;
+}
+.graphic-cutscene-title{
+	font-family:'Pixelify Sans',monospace;
+	font-size:1.15rem;
+	color:#e9c46a;
+	margin:0;
+}
+#stage{
+	position:relative;
+	width:min(100%, 880px);
+	aspect-ratio:16/9;
+	overflow:hidden;
+	border:3px solid #5A7F5A;
+	container-type:inline-size;
+	background:#16211a;
+	image-rendering:pixelated;
+	box-shadow:4px 4px 0 #5A7F5A;
+	user-select:none;
+	cursor:pointer;
+}
+#stage:after{
+	content:"";
+	position:absolute;
+	inset:0;
+	pointer-events:none;
+	background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 4px);
+}
+.sc{position:absolute;inset:0;animation:in .6s steps(6)}
+@keyframes in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.s{position:absolute;image-rendering:pixelated;transform:translateX(-50%)}
+.d{position:absolute}
+.d svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.cap{
+	display:none !important; /* Dialogue moved to dedicated box below stage so graphics are never covered! */
+}
+.stage-caption-box{
+	width:min(100%, 880px);
+	background:#f3ecd6;
+	color:#23301f;
+	border:3px solid #5A7F5A;
+	padding:8px 16px;
+	font-size:0.95rem;
+	line-height:1.45;
+	min-height:48px;
+	border-radius:4px;
+	box-shadow:3px 3px 0 #5A7F5A;
+	text-align:center;
+	font-family:'Pixelify Sans',ui-monospace,monospace;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	margin-top:6px;
+	box-sizing:border-box;
+	transition:background-color 0.3s ease;
+}
+.num{
+	position:absolute;
+	top:2%;
+	left:2%;
+	background:#5A7F5A;
+	color:#fff;
+	font-size:2cqw;
+	padding:.3cqw 1.2cqw;
+	z-index:5;
+	font-family:'Pixelify Sans',monospace;
+}
+.bob{animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{margin-bottom:.8cqw}}
+.pulse{animation:pl 1s steps(2) infinite}
+@keyframes pl{50%{transform:scale(1.12)}}
+.start{position:absolute;left:50%;top:38%;transform:translateX(-50%);background:#5A7F5A;color:#fff;font-size:3.4cqw;padding:1cqw 3cqw;border:.5cqw solid #fff;z-index:4}
+.q{position:absolute;color:#e9c46a;font-size:9cqw;font-weight:600}
+.title{position:absolute;inset:0;background:rgba(10,18,12,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:4;font-size:3cqw;gap:1cqw;text-align:center;font-family:'Pixelify Sans',monospace;}
+.title b{color:#e9c46a;font-size:5.2cqw}
+.stage-nav{display:flex;gap:12px;align-items:center;justify-content:center;width:100%;margin-top:6px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border:2px solid #5A7F5A;background:transparent;border-radius:2px}.dots i.on{background:#5A7F5A}
+.stage-hint{font-size:12px;opacity:.75;color:#ddd;text-align:center}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.clk{cursor:pointer;z-index:6}.show{display:none}.rv .show{display:block}.rv .hide{display:none}
+@keyframes fall{to{top:105%;transform:rotate(200deg)}}
+@keyframes walk{from{left:-10%}to{left:28%}}
+@keyframes drop{from{transform:translateY(-130%);opacity:0}to{transform:none;opacity:1}}
+@keyframes dl{to{transform:translateX(-100%)}}
+@keyframes dr{to{transform:translateX(100%)}}
+@keyframes zoom{to{transform:scale(5)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.train{transition:left 3s steps(14)}.rv .train{left:80%!important}.rv .shift{filter:grayscale(.85) brightness(.85) contrast(.9)}
+
+/* Interactive Hands-On Tutorial Banner & Pulses */
+.interactive-tutorial-banner{
+	position:relative;
+	width:100%;
+	background:linear-gradient(135deg,#241d1a 0%,#18241c 100%);
+	border:2px solid #e9c46a;
+	border-radius:6px;
+	padding:8px 14px;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:12px;
+	box-shadow:0 4px 16px rgba(0,0,0,0.6), 0 0 10px rgba(233,196,106,0.3);
+	margin-bottom:8px;
+	z-index:40;
+	animation:fadein 0.3s ease;
+	box-sizing:border-box;
+}
+.tut-badge{
+	background:#e9c46a;
+	color:#241d1a;
+	font-family:'Pixelify Sans',monospace;
+	font-size:0.75rem;
+	font-weight:700;
+	padding:3px 8px;
+	border-radius:3px;
+	letter-spacing:0.05em;
+	white-space:nowrap;
+}
+.tut-body{
+	flex:1;
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+}
+.tut-step-text{
+	font-family:'Pixelify Sans',monospace;
+	font-size:0.8rem;
+	color:#e9c46a;
+	font-weight:700;
+}
+.tut-msg{
+	font-family:'KoPub Batang',serif;
+	font-size:0.85rem;
+	color:#f3ecd6;
+	line-height:1.3;
+}
+.tut-glow-word{
+	color:#e9c46a;
+	text-decoration:underline;
+	text-underline-offset:2px;
+}
+@keyframes tutPulse{
+	0%,100%{box-shadow:0 0 0 2px #e9c46a, 0 0 12px rgba(233,196,106,0.6); transform:scale(1);}
+	50%{box-shadow:0 0 0 4px #5A7F5A, 0 0 20px rgba(90,127,90,0.9); transform:scale(1.03);}
+}
+.tut-highlight-pulse{
+	animation:tutPulse 1.2s infinite ease-in-out !important;
+	border-color:#e9c46a !important;
+	z-index:30 !important;
+}

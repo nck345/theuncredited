@@ -15,6 +15,10 @@ class StoryEngine{
 		if(!this.listeners[event]) this.listeners[event]=[];
 		this.listeners[event].push(cb);
 	}
+	off(event,cb){
+		if(!this.listeners[event]) return;
+		this.listeners[event]=this.listeners[event].filter(fn=>fn!==cb);
+	}
 	emit(event,data){
 		if(this.listeners[event]) this.listeners[event].forEach(cb=>cb(data));
 	}
@@ -25,12 +29,15 @@ class StoryEngine{
 		const ch=this.getCurrentChapter();
 		return ch.acts[this.currentActIndex]||ch.acts[0];
 	}
+	getActState(){
+		return {frames:this.framesState,isSolved:this.isActSolved};
+	}
 	initAct(){
 		const act=this.getCurrentAct();
 		if(this.actSessions[act.id]){
 			this.framesState=JSON.parse(JSON.stringify(this.actSessions[act.id]));
 		}else{
-			this.framesState=Array.from({length:act.framesCount},()=>({setting:null,elements:[],characters:[],items:[],result:null,isCorrect:false,gasLabSolved:false,gasLabFired:false}));
+			this.framesState=Array.from({length:act.framesCount},()=>({setting:null,elements:[],characters:[],items:[],result:null,isCorrect:false,gasLabSolved:false,gasLabFired:false,xraySolved:false,xrayFired:false,darkroomSolved:false,darkroomFired:false}));
 		}
 		this.isActSolved=false;
 		this.emit('actLoaded',act);
@@ -71,13 +78,13 @@ class StoryEngine{
 	}
 	clearFrame(frameIdx){
 		if(!this.framesState[frameIdx]) return;
-		this.framesState[frameIdx]={setting:null,elements:[],characters:[],items:[],result:null,isCorrect:false,gasLabSolved:false,gasLabFired:false};
+		this.framesState[frameIdx]={setting:null,elements:[],characters:[],items:[],result:null,isCorrect:false,gasLabSolved:false,gasLabFired:false,xraySolved:false,xrayFired:false,darkroomSolved:false,darkroomFired:false};
 		this.evaluateAll();
 	}
 	resetAct(){
 		const act=this.getCurrentAct();
 		delete this.actSessions[act.id];
-		this.framesState=Array.from({length:act.framesCount},()=>({setting:null,elements:[],characters:[],items:[],result:null,isCorrect:false,gasLabSolved:false,gasLabFired:false}));
+		this.framesState=Array.from({length:act.framesCount},()=>({setting:null,elements:[],characters:[],items:[],result:null,isCorrect:false,gasLabSolved:false,gasLabFired:false,xraySolved:false,xrayFired:false,darkroomSolved:false,darkroomFired:false}));
 		this.isActSolved=false;
 		this.evaluateAll();
 		this.emit('actReset',act);
@@ -91,10 +98,42 @@ class StoryEngine{
 		const frame=this.framesState[idx];
 		frame.setting=rule.solution.setting;
 		frame.elements=[...(rule.solution.characters||[]),...(rule.solution.items||[])];
-		frame.gasLabSolved=true;
-		if(act.id==='act3_1'&&idx===1) this.unlockedMinigames.add('gas_lab');
-		if((act.id==='act3_3'&&idx===1)||(act.id==='act4_2'&&idx===2)) this.unlockedMinigames.add('xray_dial');
-		if(act.id==='act4_4'&&idx===2) this.unlockedMinigames.add('darkroom');
+
+		// User requirement: "dù có bấm hint thì mini game vẫn hiện lên và phải chơi xong thì mới qua được panel"
+		if(rule.triggerGasLab){
+			frame.gasLabSolved=false;
+			frame.gasLabFired=false;
+			this.syncElements(frame);
+			this.evaluateAll();
+			this.emit('frameAutoSolved',{frameIndex:idx});
+			setTimeout(()=>{
+				if(window.minigameCtrl) window.minigameCtrl.openGasMaze();
+			},350);
+			return idx;
+		}
+		if(rule.triggerXrayDial){
+			frame.xraySolved=false;
+			frame.xrayFired=false;
+			this.syncElements(frame);
+			this.evaluateAll();
+			this.emit('frameAutoSolved',{frameIndex:idx});
+			setTimeout(()=>{
+				if(window.minigameCtrl) window.minigameCtrl.openXrayFocus();
+			},350);
+			return idx;
+		}
+		if(rule.triggerDarkroom){
+			frame.darkroomSolved=false;
+			frame.darkroomFired=false;
+			this.syncElements(frame);
+			this.evaluateAll();
+			this.emit('frameAutoSolved',{frameIndex:idx});
+			setTimeout(()=>{
+				if(window.minigameCtrl) window.minigameCtrl.openDarkroom();
+			},350);
+			return idx;
+		}
+
 		this.syncElements(frame);
 		this.evaluateAll();
 		this.emit('frameAutoSolved',{frameIndex:idx});
@@ -112,14 +151,18 @@ class StoryEngine{
 		if(act.fails){
 			for(let i=0;i<act.fails.length;++i){
 				const f=act.fails[i];
-				if(f.check(s,chars,items)){
-					frame.result={type:'fail',text:f.text,anim:f.anim||null,sound:f.sound||'fail_thud',showQuestion:true};
+				if(f.check(s,chars,items,frameIdx,this.framesState)){
+					frame.result={type:'fail',text:f.text,anim:f.anim||null,animScale:f.animScale||null,animOffsetX:f.animOffsetX||null,animStyle:f.animStyle||null,sound:f.sound||'fail_thud',showQuestion:true};
 					return;
 				}
 			}
 		}
 		const targetRule=act.frames[frameIdx];
 		if(targetRule){
+			if(!s){
+				frame.isCorrect=false;
+				return;
+			}
 			const isExactMatch=targetRule.check(s,chars,items,frame);
 			if(isExactMatch){
 				if(frameIdx>0&&!this.framesState[frameIdx-1].isCorrect){
@@ -129,7 +172,7 @@ class StoryEngine{
 					frame.isCorrect=false;
 					return;
 				}
-				frame.result={type:'success',text:targetRule.title,anim:targetRule.anim||null,sound:targetRule.sound||null,showQuestion:false};
+				frame.result={type:'success',text:targetRule.title,anim:targetRule.anim||null,animScale:targetRule.animScale||null,animOffsetX:targetRule.animOffsetX||null,animStyle:targetRule.animStyle||null,extraHtml:targetRule.extraHtml||null,sound:targetRule.sound||null,showQuestion:false};
 				frame.isCorrect=true;
 				this.saveProgress();
 				return;
@@ -149,14 +192,59 @@ class StoryEngine{
 						frame.result={type:'gas_lab_prompt',text:'Rosalind discovers tiny pores inside coal. "Let\'s perform the helium gas experiment!"',showQuestion:false};
 						this.emit('gasLabTriggered',{frameIndex:frameIdx});
 						return;
+					}else{
+						frame.result={type:'gas_lab_prompt',text:'Complete the helium gas experiment to verify active micropores!',showQuestion:false};
+						return;
+					}
+				}
+			}
+			if(targetRule.triggerXrayDial&&!frame.xraySolved){
+				const isComponentsReady=(s==='paris_lab'&&chars.length===1&&chars[0]==='rosalind'&&items.includes('xray_beam')&&items.includes('amorphous_carbon')&&items.includes('film'));
+				if(isComponentsReady){
+					if(frameIdx>0&&!this.framesState[frameIdx-1].isCorrect){
+						const curName=targetRule.shortOutcome||targetRule.title.trim().replace(/\.$/,'');
+						const prevName=act.frames[frameIdx-1]?.shortOutcome||act.frames[frameIdx-1]?.title.trim().replace(/\.$/,'')||'the previous step';
+						frame.result={type:'causality_blocked',text:`${curName} cannot happen before ${prevName} happens.`,anim:null,sound:null,showQuestion:false};
+						frame.isCorrect=false;
+						return;
+					}
+					if(!frame.xrayFired){
+						frame.xrayFired=true;
+						frame.result={type:'xray_dial_prompt',text:'Rosalind aligns the X-ray collimator. "Let\'s calibrate the beam angle to 180°!"',showQuestion:false};
+						this.emit('xrayDialTriggered',{frameIndex:frameIdx});
+						return;
+					}else{
+						frame.result={type:'xray_dial_prompt',text:'Calibrate the rotary collimator to 180° to resolve sharp diffraction spots!',showQuestion:false};
+						return;
+					}
+				}
+			}
+			if(targetRule.triggerDarkroom&&!frame.darkroomSolved){
+				const isComponentsReady=(s==='darkroom'&&chars.includes('raymond_gosling')&&(items.includes('film')||items.includes('photo_51')));
+				if(isComponentsReady){
+					if(frameIdx>0&&!this.framesState[frameIdx-1].isCorrect){
+						const curName=targetRule.shortOutcome||targetRule.title.trim().replace(/\.$/,'');
+						const prevName=act.frames[frameIdx-1]?.shortOutcome||act.frames[frameIdx-1]?.title.trim().replace(/\.$/,'')||'the previous step';
+						frame.result={type:'causality_blocked',text:`${curName} cannot happen before ${prevName} happens.`,anim:null,sound:null,showQuestion:false};
+						frame.isCorrect=false;
+						return;
+					}
+					if(!frame.darkroomFired){
+						frame.darkroomFired=true;
+						frame.result={type:'darkroom_prompt',text:'Gosling prepares the developer tray. "Let\'s agitate the chemical bath to develop Photograph 51!"',showQuestion:false};
+						this.emit('darkroomTriggered',{frameIndex:frameIdx});
+						return;
+					}else{
+						frame.result={type:'darkroom_prompt',text:'Agitate the developer tray to develop Photograph 51!',showQuestion:false};
+						return;
 					}
 				}
 			}
 		}
 		for(let i=0;i<act.frames.length;++i){
 			const r=act.frames[i];
-			if(r.check(s,chars,items,frame)){
-				frame.result={type:'match_other',text:r.title,anim:r.anim||null,sound:r.sound||null,showQuestion:false};
+			if(s&&r.check(s,chars,items,frame)){
+				frame.result={type:'match_other',text:r.title,anim:r.anim||null,animScale:r.animScale||null,animOffsetX:r.animOffsetX||null,animStyle:r.animStyle||null,extraHtml:r.extraHtml||null,sound:r.sound||null,showQuestion:false};
 				return;
 			}
 		}
@@ -197,6 +285,7 @@ class StoryEngine{
 			const ch=CHAPTERS_DATA[chIdx];
 			if(actIdx>=0&&actIdx<ch.acts.length){
 				const prevAct=this.getCurrentAct();
+				const prevChIdx=this.currentChapterIndex;
 				if(prevAct&&this.framesState&&this.framesState.length>0){
 					this.actSessions[prevAct.id]=JSON.parse(JSON.stringify(this.framesState));
 				}
@@ -205,7 +294,13 @@ class StoryEngine{
 				this.initAct();
 				const curAct=this.getCurrentAct();
 				if(showIntro&&window.cutsceneCtrl&&document.getElementById('bookCoverScreen')?.classList.contains('hidden')){
-					window.cutsceneCtrl.playActIntro(curAct);
+					if(chIdx!==prevChIdx && actIdx===0 && ch.openingCutscene){
+						window.cutsceneCtrl.playChapterIntro(ch,()=>{
+							window.cutsceneCtrl.playActIntro(curAct);
+						});
+					}else{
+						window.cutsceneCtrl.playActIntro(curAct);
+					}
 				}
 			}
 		}
@@ -217,6 +312,12 @@ class StoryEngine{
 			this.goToAct(this.currentChapterIndex,this.currentActIndex+1);
 		}else if(this.currentChapterIndex+1<CHAPTERS_DATA.length){
 			this.goToAct(this.currentChapterIndex+1,0);
+		}else{
+			if(window.cutsceneCtrl){
+				window.cutsceneCtrl.playGraphicCutscene(3,()=>{
+					window.cutsceneCtrl.playGraphicCutscene(4);
+				});
+			}
 		}
 	}
 	prevAct(){

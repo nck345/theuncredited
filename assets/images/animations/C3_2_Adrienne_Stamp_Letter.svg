@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="blazerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b2d54"/>
+      <stop offset="100%" stop-color="#211832"/>
+    </linearGradient>
+    <linearGradient id="deskWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8c582f"/>
+      <stop offset="100%" stop-color="#4d2f14"/>
+    </linearGradient>
+    <filter id="stampShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes stampHand {
+      0%, 15% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-38px) rotate(-8deg); }
+      50% { transform: translateY(6px) rotate(2deg); }
+      56% { transform: translateY(0px) rotate(0deg); }
+      80%, 100% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes sealAppear {
+      0%, 48% { opacity: 0; transform: scale(0.4); }
+      52% { opacity: 1; transform: scale(1.15); }
+      60%, 100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes adrienneNod {
+      0%, 20% { transform: rotate(0deg); }
+      35% { transform: rotate(-3deg); }
+      52% { transform: rotate(3deg); }
+      65% { transform: rotate(-1deg); }
+      80%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes sparkle {
+      0%, 50% { opacity: 0; transform: scale(0); }
+      65% { opacity: 1; transform: scale(1.2); }
+      85%, 100% { opacity: 0; transform: scale(0.6); }
+    }
+    .anim-hand {
+      transform-origin: 390px 360px;
+      animation: stampHand 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .anim-seal {
+      transform-origin: 260px 420px;
+      animation: sealAppear 3s ease infinite;
+    }
+    .anim-head {
+      transform-origin: 300px 240px;
+      animation: adrienneNod 3s ease infinite;
+    }
+    .anim-sparkle {
+      transform-origin: 260px 380px;
+      animation: sparkle 3s ease infinite;
+    }
+  </style>
+
+  <!-- Desk Surface in Foreground -->
+  <rect x="50" y="450" width="500" height="130" rx="6" fill="url(#deskWood)" stroke="#2b1506" stroke-width="4"/>
+
+  <!-- Official Letter / Recommendation Dossier on Desk -->
+  <g id="letter-sheet">
+    <polygon points="170,410 350,395 380,510 200,525" fill="#fcfaf2" stroke="#cbd5e0" stroke-width="2" filter="url(#stampShadow)"/>
+    <!-- Letter Header & Text Lines -->
+    <rect x="200" y="420" width="120" height="8" rx="2" fill="#718096" opacity="0.6"/>
+    <line x1="195" y1="440" x2="330" y2="430" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="198" y1="455" x2="335" y2="445" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="202" y1="470" x2="340" y2="460" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="205" y1="485" x2="310" y2="475" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6,4"/>
+
+    <!-- Red Seal / Approved Stamp (Animated Appearance) -->
+    <g class="anim-seal">
+      <circle cx="265" cy="460" r="28" fill="#e53e3e" opacity="0.85" stroke="#9b2c2c" stroke-width="2"/>
+      <circle cx="265" cy="460" r="24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="265" y="456" font-family="sans-serif" font-size="7" fill="#ffffff" text-anchor="middle" font-weight="bold">APPROUVÉ</text>
+      <text x="265" y="468" font-family="sans-serif" font-size="6" fill="#ffffff" text-anchor="middle">PARIS · MERING</text>
+    </g>
+  </g>
+
+  <!-- Adrienne Weill Character Model -->
+  <!-- Torso & Blazer -->
+  <path d="M 200 480 Q 200 340 270 330 L 330 330 Q 400 340 400 480 Z" fill="url(#blazerGrad)"/>
+  <!-- White Blouse Collar / Lapels -->
+  <polygon points="275,330 325,330 300,410" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <polygon points="260,335 295,410 240,380" fill="#4a3b69"/>
+  <polygon points="340,335 305,410 360,380" fill="#4a3b69"/>
+  <!-- Gold Brooch on Lapel -->
+  <circle cx="265" cy="365" r="4.5" fill="#ecc94b" stroke="#b7791f" stroke-width="1"/>
+
+  <!-- Left Arm Resting on Desk -->
+  <path d="M 215 365 Q 185 430 200 465 L 245 460 Q 235 420 250 360 Z" fill="#2b2040"/>
+  <!-- Left Hand Holding Paper Flat -->
+  <ellipse cx="205" cy="460" rx="14" ry="9" fill="#fbd38d"/>
+
+  <!-- Head & Facial Features (Animated with subtle nod) -->
+  <g class="anim-head">
+    <!-- Neck -->
+    <rect x="285" y="300" width="30" height="36" fill="#f6ad55" rx="4"/>
+    <!-- Face Contour -->
+    <ellipse cx="300" cy="245" rx="44" ry="52" fill="#fbd38d"/>
+    <!-- Adrienne Weill's Characteristic Chic French Short Bob Haircut -->
+    <path d="M 245 235 C 245 155 355 155 355 235 C 365 270 355 305 345 315 C 340 275 342 225 330 200 C 300 185 270 195 255 215 C 248 245 252 285 245 315 C 238 295 240 265 245 235 Z" fill="#2d221e"/>
+    <path d="M 250 200 Q 300 180 345 210 Q 310 195 265 215 Z" fill="#4a3b32"/>
+
+    <!-- Eyebrows -->
+    <path d="M 268 220 Q 282 215 292 221" fill="none" stroke="#2d221e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 308 221 Q 318 215 332 220" fill="none" stroke="#2d221e" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Intellectual Round Glasses -->
+    <circle cx="280" cy="235" r="14" fill="#ffffff" opacity="0.25" stroke="#744210" stroke-width="2.5"/>
+    <circle cx="320" cy="235" r="14" fill="#ffffff" opacity="0.25" stroke="#744210" stroke-width="2.5"/>
+    <line x1="294" y1="235" x2="306" y2="235" stroke="#744210" stroke-width="2.5"/>
+    <line x1="266" y1="233" x2="252" y2="230" stroke="#744210" stroke-width="2"/>
+    <line x1="334" y1="233" x2="348" y2="230" stroke="#744210" stroke-width="2"/>
+
+    <!-- Eyes (Warm, intelligent gaze) -->
+    <ellipse cx="280" cy="235" rx="5" ry="4" fill="#2d3748"/>
+    <circle cx="282" cy="233" r="1.5" fill="#ffffff"/>
+    <ellipse cx="320" cy="235" rx="5" ry="4" fill="#2d3748"/>
+    <circle cx="322" cy="233" r="1.5" fill="#ffffff"/>
+
+    <!-- Nose -->
+    <path d="M 298 238 L 296 255 L 304 256" fill="none" stroke="#dd6b20" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Kind Confident Smile -->
+    <path d="M 288 272 Q 300 282 312 272" fill="none" stroke="#c53030" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Arm with Wooden Stamp (Animated) -->
+  <g class="anim-hand">
+    <!-- Forearm -->
+    <path d="M 380 340 Q 420 410 345 435 L 330 400 Q 375 380 360 330 Z" fill="#2b2040"/>
+    <!-- Hand Grasping Handle -->
+    <ellipse cx="330" cy="415" rx="14" ry="11" fill="#fbd38d"/>
+    <!-- Traditional Wooden Stamp Body -->
+    <!-- Handle -->
+    <path d="M 324 410 C 324 380 336 380 336 410 Z" fill="#8c582f" stroke="#4a270f" stroke-width="2"/>
+    <circle cx="330" cy="380" r="7" fill="#b7791f"/>
+    <!-- Stamp Base Mount -->
+    <rect x="290" y="420" width="55" height="14" rx="3" fill="#d69e2e" stroke="#744210" stroke-width="2"/>
+    <rect x="294" y="434" width="47" height="6" fill="#e53e3e"/>
+  </g>
+
+  <!-- Sparkle Stars for Successful Recommendation -->
+  <g class="anim-sparkle">
+    <path d="M 230 380 L 235 395 L 250 395 L 238 405 L 242 420 L 230 410 L 218 420 L 222 405 L 210 395 L 225 395 Z" fill="#ffd700"/>
+    <path d="M 380 370 L 383 380 L 393 380 L 385 387 L 388 397 L 380 390 L 372 397 L 375 387 L 367 380 L 377 380 Z" fill="#ffd700"/>
+  </g>
+</svg>
